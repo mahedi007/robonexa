@@ -1,0 +1,36 @@
+# API Worker. Secrets are NOT stored here — set them with `wrangler secret put <NAME>`:
+#   SUPABASE_SECRET_KEY, SESSION_SIGNING_KEY, CREDENTIALS_KEK, PLATFORM_OWNER_EMAIL
+name = "robonexa-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+ENVIRONMENT = "development"
+SUPABASE_URL = ""                 # https://<project-ref>.supabase.co
+SUPABASE_PUBLISHABLE_KEY = ""     # sb_publishable_... (safe to expose)
+DASHBOARD_URL = "http://localhost:5173"
+DASHBOARD_ORIGINS = "http://localhost:5173"
+EMAIL_DELIVERY_MODE = "manual_link"
+
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]   # Workers Free plan supports SQLite-backed Durable Objects only
+
+[env.production]
+name = "robonexa-api"
+[env.production.vars]
+ENVIRONMENT = "production"
+SUPABASE_URL = ""
+SUPABASE_PUBLISHABLE_KEY = ""
+DASHBOARD_URL = "https://robonexa.pages.dev"
+DASHBOARD_ORIGINS = "https://robonexa.pages.dev"
+EMAIL_DELIVERY_MODE = "manual_link"
+[[env.production.durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"

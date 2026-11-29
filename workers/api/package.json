@@ -1,0 +1,22 @@
+{
+  "name": "@robonexa/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@robonexa/shared": "workspace:*",
+    "@supabase/supabase-js": "^2.45.0",
+    "hono": "^4.6.0",
+    "jose": "^5.9.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241100.0"
+  }
+}
