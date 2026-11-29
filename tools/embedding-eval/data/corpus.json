@@ -1,0 +1,212 @@
+[
+ {
+  "id": "S1",
+  "lang": "en",
+  "business": "shapla",
+  "title": "Delivery charges",
+  "text": "We deliver across Bangladesh. Delivery inside Dhaka city costs 60 taka and outside Dhaka costs 120 taka. Orders above 3,000 taka get free delivery anywhere in the country. Cash on delivery is available in all 64 districts through our courier partners."
+ },
+ {
+  "id": "S2",
+  "lang": "en",
+  "business": "shapla",
+  "title": "Payment methods",
+  "text": "You can pay by cash on delivery, bKash, Nagad, Rocket, or Visa and Mastercard debit and credit cards. For bKash and Nagad payments, send money to our merchant number and enter the transaction ID at checkout. Card payments are processed on a secure payment page; we never store card details."
+ },
+ {
+  "id": "S3",
+  "lang": "en",
+  "business": "shapla",
+  "title": "Size guide",
+  "text": "Our shirts come in S, M, L, XL and XXL. Chest measurements: S is 38 inches, M is 40 inches, L is 42 inches, XL is 44 inches and XXL is 46 inches. If you are between two sizes we recommend the larger size because our cotton shirts shrink slightly after the first wash."
+ },
+ {
+  "id": "S4",
+  "lang": "en",
+  "business": "shapla",
+  "title": "Store location and hours",
+  "text": "Our showroom is at House 12, Road 5, Dhanmondi, Dhaka. We are open every day from 10 am to 9 pm, except Friday when we open at 3 pm after Jummah prayers. Parking is available in front of the building."
+ },
+ {
+  "id": "S5",
+  "lang": "en",
+  "business": "shapla",
+  "title": "Custom tailoring",
+  "text": "We offer custom tailoring for panjabis and shirts. Visit the showroom for measurements or send your measurements online. Tailored items take 7 to 10 working days and cost 500 taka extra on top of the fabric price. Tailored items cannot be returned."
+ },
+ {
+  "id": "S6",
+  "lang": "bn",
+  "business": "shapla",
+  "title": "রিটার্ন ও এক্সচেঞ্জ",
+  "text": "পণ্য হাতে পাওয়ার ৭ দিনের মধ্যে রিটার্ন বা এক্সচেঞ্জ করা যাবে। পণ্যটি অব্যবহৃত হতে হবে এবং ট্যাগ লাগানো থাকতে হবে। সাইজ এক্সচেঞ্জ ফ্রি, তবে রিটার্নের ক্ষেত্রে ডেলিভারি চার্জ ফেরত দেওয়া হয় না। টাকা ফেরত বিকাশ বা ব্যাংকের মাধ্যমে ৫ কার্যদিবসের মধ্যে দেওয়া হয়।"
+ },
+ {
+  "id": "S7",
+  "lang": "bn",
+  "business": "shapla",
+  "title": "ডেলিভারি সময়",
+  "text": "ঢাকার ভেতরে অর্ডার করার ১ থেকে ২ দিনের মধ্যে ডেলিভারি দেওয়া হয়। ঢাকার বাইরে ৩ থেকে ৫ দিন সময় লাগে। ঈদের আগে অর্ডারের চাপ বেশি থাকায় ডেলিভারিতে ১-২ দিন বেশি লাগতে পারে।"
+ },
+ {
+  "id": "S8",
+  "lang": "bn",
+  "business": "shapla",
+  "title": "অর্ডার ট্র্যাকিং",
+  "text": "অর্ডার কনফার্ম হলে আপনার মোবাইলে একটি এসএমএস যাবে, যেখানে কুরিয়ারের ট্র্যাকিং নম্বর থাকবে। ওয়েবসাইটের 'আমার অর্ডার' পেজে লগইন করে অর্ডারের অবস্থা দেখতে পারবেন। কোনো সমস্যা হলে আমাদের হটলাইনে কল করুন।"
+ },
+ {
+  "id": "S9",
+  "lang": "bn",
+  "business": "shapla",
+  "title": "ঈদ পাঞ্জাবি কালেকশন",
+  "text": "আমাদের নতুন ঈদ পাঞ্জাবি কালেকশনে সুতি, লিনেন ও সিল্কের পাঞ্জাবি আছে। সুতি পাঞ্জাবির দাম ১,৮০০ টাকা থেকে শুরু, লিনেন ২,৫০০ টাকা এবং সিল্ক ৪,২০০ টাকা। সীমিত স্টক, তাই আগে অর্ডার করার পরামর্শ দিচ্ছি।"
+ },
+ {
+  "id": "S10",
+  "lang": "bn",
+  "business": "shapla",
+  "title": "পাইকারি অর্ডার",
+  "text": "দোকান বা অফিসের জন্য ৫০ পিসের বেশি অর্ডার করলে পাইকারি দামে পণ্য পাবেন। কর্পোরেট ইউনিফর্মে লোগো এমব্রয়ডারি করা যায়। পাইকারি অর্ডারের জন্য ৩০% অগ্রিম দিতে হয়।"
+ },
+ {
+  "id": "B1",
+  "lang": "en",
+  "business": "bornomala",
+  "title": "Courses",
+  "text": "We teach Scratch programming for ages 8 to 11, Python for ages 12 to 15, and Cambridge O Level Computer Science (2210) for secondary students. Every course follows a project-based curriculum where students build games, apps and small websites."
+ },
+ {
+  "id": "B2",
+  "lang": "en",
+  "business": "bornomala",
+  "title": "Fees",
+  "text": "The monthly fee is 3,500 taka for Scratch, 4,500 taka for Python and 5,500 taka for O Level Computer Science. There is a one-time admission fee of 2,000 taka. Siblings get a 10 percent discount on monthly fees."
+ },
+ {
+  "id": "B3",
+  "lang": "en",
+  "business": "bornomala",
+  "title": "Online and onsite classes",
+  "text": "Classes are available online over Zoom or onsite at our Uttara and Mirpur branches. Onsite batches have at most 12 students. Online students receive class recordings for revision."
+ },
+ {
+  "id": "B4",
+  "lang": "en",
+  "business": "bornomala",
+  "title": "Free trial class",
+  "text": "Every new student can join one free trial class before admission. Book the trial from our website or by calling us. Parents may sit in during onsite trial classes."
+ },
+ {
+  "id": "B5",
+  "lang": "en",
+  "business": "bornomala",
+  "title": "Certificates and progress reports",
+  "text": "Students receive a certificate after completing each course level. Parents get a written progress report every month and can meet the teacher at the end of each term."
+ },
+ {
+  "id": "B6",
+  "lang": "bn",
+  "business": "bornomala",
+  "title": "ভর্তি প্রক্রিয়া",
+  "text": "ভর্তির জন্য ওয়েবসাইটে অনলাইন ফর্ম পূরণ করুন অথবা সরাসরি ব্রাঞ্চে আসুন। ভর্তির সময় শিক্ষার্থীর একটি ছবি ও জন্মনিবন্ধনের কপি লাগবে। ভর্তি ফি ও প্রথম মাসের বেতন পরিশোধের পর আসন নিশ্চিত হয়।"
+ },
+ {
+  "id": "B7",
+  "lang": "bn",
+  "business": "bornomala",
+  "title": "ব্যাচের সময়সূচি",
+  "text": "শুক্রবার ও শনিবার সকাল ১০টা ও বিকেল ৪টায় ব্যাচ চলে। সপ্তাহের অন্য দিনে সন্ধ্যা ৬টার অনলাইন ব্যাচ আছে। প্রতিটি ক্লাস দেড় ঘণ্টার।"
+ },
+ {
+  "id": "B8",
+  "lang": "bn",
+  "business": "bornomala",
+  "title": "রিফান্ড নীতি",
+  "text": "কোর্স শুরুর প্রথম দুই সপ্তাহের মধ্যে কোর্স ছেড়ে দিলে মাসিক বেতনের ৫০% ফেরত দেওয়া হয়। ভর্তি ফি ফেরতযোগ্য নয়।"
+ },
+ {
+  "id": "B9",
+  "lang": "bn",
+  "business": "bornomala",
+  "title": "শিক্ষকদের যোগ্যতা",
+  "text": "আমাদের সব শিক্ষক কম্পিউটার সায়েন্সে স্নাতক এবং শিশুদের পড়ানোর অন্তত দুই বছরের অভিজ্ঞতা আছে। ও লেভেলের শিক্ষকরা কেমব্রিজ সিলেবাসে প্রশিক্ষণপ্রাপ্ত।"
+ },
+ {
+  "id": "B10",
+  "lang": "bn",
+  "business": "bornomala",
+  "title": "ল্যাপটপ ও ডিভাইস",
+  "text": "অনলাইন ক্লাসের জন্য ল্যাপটপ বা ডেস্কটপ কম্পিউটার লাগবে, মোবাইল ফোনে প্রোগ্রামিং করা কঠিন। অনসাইট ক্লাসে আমাদের ল্যাবের কম্পিউটার ব্যবহার করা যায়।"
+ },
+ {
+  "id": "Q1",
+  "lang": "en",
+  "business": "quickfix",
+  "title": "AC servicing price",
+  "text": "Basic AC servicing costs 1,200 taka for a split AC up to 1.5 ton and 1,500 taka for 2 ton units. Gas refill is charged separately at 3,500 taka. The price includes indoor and outdoor unit cleaning."
+ },
+ {
+  "id": "Q2",
+  "lang": "en",
+  "business": "quickfix",
+  "title": "Service areas",
+  "text": "We currently serve Gulshan, Banani, Baridhara, Uttara, Mirpur, Mohammadpur and Dhanmondi in Dhaka. We do not yet serve areas outside Dhaka city."
+ },
+ {
+  "id": "Q3",
+  "lang": "en",
+  "business": "quickfix",
+  "title": "Warranty",
+  "text": "All repair work comes with a 30-day service warranty. If the same problem returns within 30 days, our technician will fix it again at no labour cost. Spare parts carry the manufacturer's warranty."
+ },
+ {
+  "id": "Q4",
+  "lang": "en",
+  "business": "quickfix",
+  "title": "Emergency service",
+  "text": "Emergency electrical and plumbing service is available 24 hours a day. An emergency visit costs 800 taka extra and a technician usually arrives within 90 minutes."
+ },
+ {
+  "id": "Q5",
+  "lang": "en",
+  "business": "quickfix",
+  "title": "How to book",
+  "text": "Book a service through our website, our Facebook page or by calling our hotline. Choose a time slot and you will receive a confirmation SMS with the technician's name."
+ },
+ {
+  "id": "Q6",
+  "lang": "bn",
+  "business": "quickfix",
+  "title": "প্লাম্বিং সার্ভিস",
+  "text": "পানির লিক, পাইপ মেরামত, বাথরুম ফিটিংস ও পানির ট্যাংক পরিষ্কারের কাজ করা হয়। পরিদর্শন চার্জ ৩০০ টাকা, কাজ শুরু করলে এই চার্জ মোট বিল থেকে বাদ দেওয়া হয়।"
+ },
+ {
+  "id": "Q7",
+  "lang": "bn",
+  "business": "quickfix",
+  "title": "ইলেকট্রিশিয়ান সার্ভিস",
+  "text": "ফ্যান ও লাইট লাগানো, ওয়্যারিং মেরামত, সার্কিট ব্রেকার ও আইপিএস সংযোগের কাজ আমাদের অভিজ্ঞ ইলেকট্রিশিয়ানরা করেন।"
+ },
+ {
+  "id": "Q8",
+  "lang": "bn",
+  "business": "quickfix",
+  "title": "পেমেন্ট",
+  "text": "কাজ শেষ হওয়ার পর পেমেন্ট করবেন। নগদ টাকা, বিকাশ বা নগদে পেমেন্ট নেওয়া হয়। প্রতিটি কাজের লিখিত বিল দেওয়া হয়।"
+ },
+ {
+  "id": "Q9",
+  "lang": "bn",
+  "business": "quickfix",
+  "title": "বাতিল ও সময় পরিবর্তন",
+  "text": "নির্ধারিত সময়ের ২ ঘণ্টা আগে পর্যন্ত বিনা খরচে বুকিং বাতিল বা সময় পরিবর্তন করা যায়। এর পরে বাতিল করলে ২০০ টাকা চার্জ প্রযোজ্য।"
+ },
+ {
+  "id": "Q10",
+  "lang": "bn",
+  "business": "quickfix",
+  "title": "টেকনিশিয়ানের নিরাপত্তা যাচাই",
+  "text": "প্রত্যেক টেকনিশিয়ানের জাতীয় পরিচয়পত্র ও পুলিশ ভেরিফিকেশন যাচাই করা হয়। টেকনিশিয়ান আইডি কার্ড পরে আসেন এবং আপনি এসএমএসে পাওয়া কোড দিয়ে তার পরিচয় মিলিয়ে নিতে পারবেন।"
+ }
+]

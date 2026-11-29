@@ -1,0 +1,14 @@
+{
+  "name": "@robonexa/embedding-eval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "eval": "tsx src/run.ts",
+    "eval:offline": "tsx src/run.ts --offline",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": { "@robonexa/ai-engine": "workspace:*" },
+  "devDependencies": { "tsx": "^4.19.0" }
+}

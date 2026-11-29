@@ -1,0 +1,722 @@
+[
+ {
+  "id": "S1-en",
+  "lang": "en",
+  "text": "How much is delivery outside Dhaka?",
+  "relevant": [
+   "S1"
+  ]
+ },
+ {
+  "id": "S1-bn",
+  "lang": "bn",
+  "text": "ঢাকার বাইরে ডেলিভারি চার্জ কত?",
+  "relevant": [
+   "S1"
+  ]
+ },
+ {
+  "id": "S1-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "dhakar baire delivery charge koto?",
+  "relevant": [
+   "S1"
+  ]
+ },
+ {
+  "id": "S2-en",
+  "lang": "en",
+  "text": "Can I pay with bKash?",
+  "relevant": [
+   "S2"
+  ]
+ },
+ {
+  "id": "S2-bn",
+  "lang": "bn",
+  "text": "বিকাশে পেমেন্ট করা যাবে?",
+  "relevant": [
+   "S2"
+  ]
+ },
+ {
+  "id": "S2-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "bkash e payment kora jabe?",
+  "relevant": [
+   "S2"
+  ]
+ },
+ {
+  "id": "S3-en",
+  "lang": "en",
+  "text": "What chest size is a large shirt?",
+  "relevant": [
+   "S3"
+  ]
+ },
+ {
+  "id": "S3-bn",
+  "lang": "bn",
+  "text": "লার্জ সাইজের শার্টের বুকের মাপ কত?",
+  "relevant": [
+   "S3"
+  ]
+ },
+ {
+  "id": "S3-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "L size shirt er buker map koto?",
+  "relevant": [
+   "S3"
+  ]
+ },
+ {
+  "id": "S4-en",
+  "lang": "en",
+  "text": "What time does the showroom open on Friday?",
+  "relevant": [
+   "S4"
+  ]
+ },
+ {
+  "id": "S4-bn",
+  "lang": "bn",
+  "text": "শুক্রবার শোরুম কখন খোলে?",
+  "relevant": [
+   "S4"
+  ]
+ },
+ {
+  "id": "S4-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "friday te showroom koyta te khole?",
+  "relevant": [
+   "S4"
+  ]
+ },
+ {
+  "id": "S5-en",
+  "lang": "en",
+  "text": "Do you make custom tailored panjabis?",
+  "relevant": [
+   "S5"
+  ]
+ },
+ {
+  "id": "S5-bn",
+  "lang": "bn",
+  "text": "আপনারা কি মাপ দিয়ে পাঞ্জাবি বানান?",
+  "relevant": [
+   "S5"
+  ]
+ },
+ {
+  "id": "S5-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "map diye panjabi banano jay?",
+  "relevant": [
+   "S5"
+  ]
+ },
+ {
+  "id": "S6-en",
+  "lang": "en",
+  "text": "Can I exchange a shirt if the size doesn't fit?",
+  "relevant": [
+   "S6"
+  ]
+ },
+ {
+  "id": "S6-bn",
+  "lang": "bn",
+  "text": "সাইজ না মিললে কি এক্সচেঞ্জ করা যাবে?",
+  "relevant": [
+   "S6"
+  ]
+ },
+ {
+  "id": "S6-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "size na mille exchange kora jabe?",
+  "relevant": [
+   "S6"
+  ]
+ },
+ {
+  "id": "S7-en",
+  "lang": "en",
+  "text": "How many days does delivery take inside Dhaka?",
+  "relevant": [
+   "S7"
+  ]
+ },
+ {
+  "id": "S7-bn",
+  "lang": "bn",
+  "text": "ঢাকার ভেতরে ডেলিভারি পেতে কত দিন লাগে?",
+  "relevant": [
+   "S7"
+  ]
+ },
+ {
+  "id": "S7-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "dhakar vitore delivery pete koto din lage?",
+  "relevant": [
+   "S7"
+  ]
+ },
+ {
+  "id": "S8-en",
+  "lang": "en",
+  "text": "How can I track my order?",
+  "relevant": [
+   "S8"
+  ]
+ },
+ {
+  "id": "S8-bn",
+  "lang": "bn",
+  "text": "আমার অর্ডার কোথায় আছে কিভাবে জানবো?",
+  "relevant": [
+   "S8"
+  ]
+ },
+ {
+  "id": "S8-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "amar order kothay ache kivabe janbo?",
+  "relevant": [
+   "S8"
+  ]
+ },
+ {
+  "id": "S9-en",
+  "lang": "en",
+  "text": "What is the price of a silk panjabi?",
+  "relevant": [
+   "S9"
+  ]
+ },
+ {
+  "id": "S9-bn",
+  "lang": "bn",
+  "text": "সিল্কের পাঞ্জাবির দাম কত?",
+  "relevant": [
+   "S9"
+  ]
+ },
+ {
+  "id": "S9-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "silk panjabi er dam koto?",
+  "relevant": [
+   "S9"
+  ]
+ },
+ {
+  "id": "S10-en",
+  "lang": "en",
+  "text": "Do you give wholesale prices for bulk orders?",
+  "relevant": [
+   "S10"
+  ]
+ },
+ {
+  "id": "S10-bn",
+  "lang": "bn",
+  "text": "বেশি পরিমাণে কিনলে পাইকারি দাম পাওয়া যাবে?",
+  "relevant": [
+   "S10"
+  ]
+ },
+ {
+  "id": "S10-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "onek pis nile paikari dam paoa jabe?",
+  "relevant": [
+   "S10"
+  ]
+ },
+ {
+  "id": "B1-en",
+  "lang": "en",
+  "text": "Do you teach Python to teenagers?",
+  "relevant": [
+   "B1"
+  ]
+ },
+ {
+  "id": "B1-bn",
+  "lang": "bn",
+  "text": "কিশোরদের জন্য কি পাইথন শেখানো হয়?",
+  "relevant": [
+   "B1"
+  ]
+ },
+ {
+  "id": "B1-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "teenager der python shekhano hoy?",
+  "relevant": [
+   "B1"
+  ]
+ },
+ {
+  "id": "B2-en",
+  "lang": "en",
+  "text": "What is the monthly fee for O Level computer science?",
+  "relevant": [
+   "B2"
+  ]
+ },
+ {
+  "id": "B2-bn",
+  "lang": "bn",
+  "text": "ও লেভেল কম্পিউটার সায়েন্সের মাসিক বেতন কত?",
+  "relevant": [
+   "B2"
+  ]
+ },
+ {
+  "id": "B2-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "o level computer science er monthly fee koto?",
+  "relevant": [
+   "B2"
+  ]
+ },
+ {
+  "id": "B3-en",
+  "lang": "en",
+  "text": "Are classes available online?",
+  "relevant": [
+   "B3"
+  ]
+ },
+ {
+  "id": "B3-bn",
+  "lang": "bn",
+  "text": "অনলাইনে কি ক্লাস করা যায়?",
+  "relevant": [
+   "B3"
+  ]
+ },
+ {
+  "id": "B3-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "online e class kora jay?",
+  "relevant": [
+   "B3"
+  ]
+ },
+ {
+  "id": "B4-en",
+  "lang": "en",
+  "text": "Can my child attend a trial class before admission?",
+  "relevant": [
+   "B4"
+  ]
+ },
+ {
+  "id": "B4-bn",
+  "lang": "bn",
+  "text": "ভর্তির আগে কি একটি ফ্রি ক্লাস করা যাবে?",
+  "relevant": [
+   "B4"
+  ]
+ },
+ {
+  "id": "B4-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "admission er age free trial class kora jabe?",
+  "relevant": [
+   "B4"
+  ]
+ },
+ {
+  "id": "B5-en",
+  "lang": "en",
+  "text": "Will my child get a certificate?",
+  "relevant": [
+   "B5"
+  ]
+ },
+ {
+  "id": "B5-bn",
+  "lang": "bn",
+  "text": "কোর্স শেষে কি সার্টিফিকেট দেওয়া হয়?",
+  "relevant": [
+   "B5"
+  ]
+ },
+ {
+  "id": "B5-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "course sheshe certificate dey?",
+  "relevant": [
+   "B5"
+  ]
+ },
+ {
+  "id": "B6-en",
+  "lang": "en",
+  "text": "What documents are needed for admission?",
+  "relevant": [
+   "B6"
+  ]
+ },
+ {
+  "id": "B6-bn",
+  "lang": "bn",
+  "text": "ভর্তির জন্য কী কী কাগজ লাগবে?",
+  "relevant": [
+   "B6"
+  ]
+ },
+ {
+  "id": "B6-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "bhortir jonno ki ki kagoj lagbe?",
+  "relevant": [
+   "B6"
+  ]
+ },
+ {
+  "id": "B7-en",
+  "lang": "en",
+  "text": "What are the weekend class timings?",
+  "relevant": [
+   "B7"
+  ]
+ },
+ {
+  "id": "B7-bn",
+  "lang": "bn",
+  "text": "শুক্র ও শনিবার ক্লাস কয়টায়?",
+  "relevant": [
+   "B7"
+  ]
+ },
+ {
+  "id": "B7-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "shukro shonibar class koyta te?",
+  "relevant": [
+   "B7"
+  ]
+ },
+ {
+  "id": "B8-en",
+  "lang": "en",
+  "text": "Do you refund fees if we leave the course?",
+  "relevant": [
+   "B8"
+  ]
+ },
+ {
+  "id": "B8-bn",
+  "lang": "bn",
+  "text": "কোর্স ছেড়ে দিলে টাকা ফেরত পাওয়া যাবে?",
+  "relevant": [
+   "B8"
+  ]
+ },
+ {
+  "id": "B8-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "course chere dile taka ferot pabo?",
+  "relevant": [
+   "B8"
+  ]
+ },
+ {
+  "id": "B9-en",
+  "lang": "en",
+  "text": "Are the teachers qualified?",
+  "relevant": [
+   "B9"
+  ]
+ },
+ {
+  "id": "B9-bn",
+  "lang": "bn",
+  "text": "শিক্ষকদের যোগ্যতা কেমন?",
+  "relevant": [
+   "B9"
+  ]
+ },
+ {
+  "id": "B9-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "teacher der qualification kemon?",
+  "relevant": [
+   "B9"
+  ]
+ },
+ {
+  "id": "B10-en",
+  "lang": "en",
+  "text": "Does my child need a laptop for online classes?",
+  "relevant": [
+   "B10"
+  ]
+ },
+ {
+  "id": "B10-bn",
+  "lang": "bn",
+  "text": "অনলাইন ক্লাসের জন্য কি ল্যাপটপ লাগবে?",
+  "relevant": [
+   "B10"
+  ]
+ },
+ {
+  "id": "B10-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "online class er jonno laptop lagbe?",
+  "relevant": [
+   "B10"
+  ]
+ },
+ {
+  "id": "Q1-en",
+  "lang": "en",
+  "text": "How much does AC servicing cost?",
+  "relevant": [
+   "Q1"
+  ]
+ },
+ {
+  "id": "Q1-bn",
+  "lang": "bn",
+  "text": "এসি সার্ভিসিং করাতে কত টাকা লাগে?",
+  "relevant": [
+   "Q1"
+  ]
+ },
+ {
+  "id": "Q1-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "ac servicing e koto taka lage?",
+  "relevant": [
+   "Q1"
+  ]
+ },
+ {
+  "id": "Q2-en",
+  "lang": "en",
+  "text": "Do you provide service in Uttara?",
+  "relevant": [
+   "Q2"
+  ]
+ },
+ {
+  "id": "Q2-bn",
+  "lang": "bn",
+  "text": "উত্তরায় কি সার্ভিস দেন?",
+  "relevant": [
+   "Q2"
+  ]
+ },
+ {
+  "id": "Q2-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "uttara te service den?",
+  "relevant": [
+   "Q2"
+  ]
+ },
+ {
+  "id": "Q3-en",
+  "lang": "en",
+  "text": "Is there a warranty on repairs?",
+  "relevant": [
+   "Q3"
+  ]
+ },
+ {
+  "id": "Q3-bn",
+  "lang": "bn",
+  "text": "মেরামতের পর কি ওয়ারেন্টি আছে?",
+  "relevant": [
+   "Q3"
+  ]
+ },
+ {
+  "id": "Q3-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "repair er por warranty ache?",
+  "relevant": [
+   "Q3"
+  ]
+ },
+ {
+  "id": "Q4-en",
+  "lang": "en",
+  "text": "Can I get a plumber at midnight in an emergency?",
+  "relevant": [
+   "Q4"
+  ]
+ },
+ {
+  "id": "Q4-bn",
+  "lang": "bn",
+  "text": "জরুরি দরকারে রাতে কি টেকনিশিয়ান পাওয়া যাবে?",
+  "relevant": [
+   "Q4"
+  ]
+ },
+ {
+  "id": "Q4-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "emergency te rate technician pawa jabe?",
+  "relevant": [
+   "Q4"
+  ]
+ },
+ {
+  "id": "Q5-en",
+  "lang": "en",
+  "text": "How do I book a technician?",
+  "relevant": [
+   "Q5"
+  ]
+ },
+ {
+  "id": "Q5-bn",
+  "lang": "bn",
+  "text": "কিভাবে টেকনিশিয়ান বুক করবো?",
+  "relevant": [
+   "Q5"
+  ]
+ },
+ {
+  "id": "Q5-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "kivabe technician book korbo?",
+  "relevant": [
+   "Q5"
+  ]
+ },
+ {
+  "id": "Q6-en",
+  "lang": "en",
+  "text": "Can you fix a leaking water pipe?",
+  "relevant": [
+   "Q6"
+  ]
+ },
+ {
+  "id": "Q6-bn",
+  "lang": "bn",
+  "text": "পানির পাইপ লিক হলে ঠিক করেন?",
+  "relevant": [
+   "Q6"
+  ]
+ },
+ {
+  "id": "Q6-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "panir pipe leak hoise, thik korben?",
+  "relevant": [
+   "Q6"
+  ]
+ },
+ {
+  "id": "Q7-en",
+  "lang": "en",
+  "text": "Do you install ceiling fans?",
+  "relevant": [
+   "Q7"
+  ]
+ },
+ {
+  "id": "Q7-bn",
+  "lang": "bn",
+  "text": "সিলিং ফ্যান লাগিয়ে দেন?",
+  "relevant": [
+   "Q7"
+  ]
+ },
+ {
+  "id": "Q7-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "ceiling fan lagay den?",
+  "relevant": [
+   "Q7"
+  ]
+ },
+ {
+  "id": "Q8-en",
+  "lang": "en",
+  "text": "Do I pay before or after the work?",
+  "relevant": [
+   "Q8"
+  ]
+ },
+ {
+  "id": "Q8-bn",
+  "lang": "bn",
+  "text": "কাজের আগে না পরে টাকা দিতে হবে?",
+  "relevant": [
+   "Q8"
+  ]
+ },
+ {
+  "id": "Q8-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "kajer age na pore taka dite hobe?",
+  "relevant": [
+   "Q8"
+  ]
+ },
+ {
+  "id": "Q9-en",
+  "lang": "en",
+  "text": "Is there a fee to cancel a booking?",
+  "relevant": [
+   "Q9"
+  ]
+ },
+ {
+  "id": "Q9-bn",
+  "lang": "bn",
+  "text": "বুকিং বাতিল করলে কি চার্জ লাগে?",
+  "relevant": [
+   "Q9"
+  ]
+ },
+ {
+  "id": "Q9-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "booking cancel korle charge lage?",
+  "relevant": [
+   "Q9"
+  ]
+ },
+ {
+  "id": "Q10-en",
+  "lang": "en",
+  "text": "How do I know the technician is verified and safe?",
+  "relevant": [
+   "Q10"
+  ]
+ },
+ {
+  "id": "Q10-bn",
+  "lang": "bn",
+  "text": "টেকনিশিয়ান কি যাচাই করা? নিরাপদ তো?",
+  "relevant": [
+   "Q10"
+  ]
+ },
+ {
+  "id": "Q10-bn-Latn",
+  "lang": "bn-Latn",
+  "text": "technician ki verified? safe to?",
+  "relevant": [
+   "Q10"
+  ]
+ }
+]
