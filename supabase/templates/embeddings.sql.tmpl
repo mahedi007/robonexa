@@ -1,0 +1,16 @@
+-- TEMPLATE — do not move into migrations/ until the embedding eval has chosen a model + dimension.
+-- Generate with: node scripts/new-embeddings-migration.mjs <dims> <model-id>
+-- Requires pgvector >= 0.7 (halfvec); >= 0.8 recommended for iterative index scans with tenant filters.
+create extension if not exists vector with schema extensions;
+
+alter table public.knowledge_chunks add column embedding extensions.halfvec({{DIMS}});
+alter table public.shopify_products add column embedding extensions.halfvec({{DIMS}});
+create index knowledge_chunks_embedding_idx on public.knowledge_chunks
+  using hnsw (embedding extensions.halfvec_cosine_ops);
+create index shopify_products_embedding_idx on public.shopify_products
+  using hnsw (embedding extensions.halfvec_cosine_ops);
+
+update public.platform_settings
+   set value = jsonb_set(jsonb_set(value, '{models,embedding}', to_jsonb('{{MODEL}}'::text)),
+                         '{embedding_dims}', to_jsonb({{DIMS}}))
+ where key = 'ai';
