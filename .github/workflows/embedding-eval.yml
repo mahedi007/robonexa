@@ -1,0 +1,31 @@
+name: embedding-eval
+# Run manually: GitHub → Actions → embedding-eval → "Run workflow".
+# Needs repository secrets CF_ACCOUNT_ID and CF_API_TOKEN (Workers AI token).
+on:
+  workflow_dispatch:
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets are set
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          if [ -z "$CF_ACCOUNT_ID" ] || [ -z "$CF_API_TOKEN" ]; then
+            echo "::error::Add CF_ACCOUNT_ID and CF_API_TOKEN under Settings → Secrets and variables → Actions"; exit 1
+          fi
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Run evaluation
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: pnpm --filter @robonexa/embedding-eval run eval -- --out=docs/eval/embeddings-latest.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: embedding-eval-report
+          path: docs/eval/embeddings-latest.md
