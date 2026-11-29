@@ -7,6 +7,8 @@ export interface ModelSpec {
   nativeDims: number;
   dims: number[]; // Matryoshka truncations to test (must be <= nativeDims)
   neuronsPerMTokens: number; // from the Workers AI pricing page (checked 28 Nov 2026)
+  /** Request body field for the text batch: 'input' (embeddinggemma-2, OpenAI-style) or 'text' (bge models). */
+  inputField: 'input' | 'text';
   queryPrefix?: string;
   docPrefix?: (title: string) => string;
 }
@@ -18,11 +20,12 @@ export const DEFAULT_MODELS: ModelSpec[] = [
     nativeDims: 768,
     dims: [256, 512, 768],
     neuronsPerMTokens: 154,
+    inputField: 'input',
     // Prompt format from Google's EmbeddingGemma model card; compared against no-prefix in the report.
     queryPrefix: 'task: search result | query: ',
     docPrefix: (title) => `title: ${title || 'none'} | text: `,
   },
-  { id: '@cf/baai/bge-m3', label: 'bge-m3', nativeDims: 1024, dims: [1024], neuronsPerMTokens: 1075 },
+  { id: '@cf/baai/bge-m3', label: 'bge-m3', nativeDims: 1024, dims: [1024], neuronsPerMTokens: 1075, inputField: 'text' },
 ];
 
 export interface EmbedStats { calls: number; tokensApprox: number; cached: number }
@@ -38,6 +41,7 @@ export class CloudflareEmbedder {
     return createHash('sha256').update(model + '\u0000' + text).digest('hex');
   }
   async embed(model: string, texts: string[]): Promise<number[][]> {
+    const inputField = DEFAULT_MODELS.find((m) => m.id === model)?.inputField ?? 'text';
     const missing = texts.filter((t) => !this.cache[this.key(model, t)]);
     this.stats.cached += texts.length - missing.length;
     for (let i = 0; i < missing.length; i += 50) {
@@ -45,20 +49,37 @@ export class CloudflareEmbedder {
       const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${this.accountId}/ai/run/${model}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${this.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: batch }),
+        body: JSON.stringify({ [inputField]: batch }),
       });
-      const body = (await res.json()) as { success?: boolean; result?: { data?: number[][] }; errors?: unknown };
-      if (!res.ok || !body.result?.data) {
+      const body = (await res.json()) as { success?: boolean; result?: unknown; errors?: unknown };
+      const vectors = res.ok ? parseEmbeddings(body.result) : null;
+      if (!vectors) {
         throw new Error(`Workers AI ${model} failed (${res.status}): ${JSON.stringify(body.errors ?? body).slice(0, 400)}`);
       }
-      if (body.result.data.length !== batch.length) throw new Error(`Unexpected embedding count from ${model}`);
+      if (vectors.length !== batch.length) throw new Error(`Unexpected embedding count from ${model}`);
       this.stats.calls++;
       this.stats.tokensApprox += batch.reduce((s, t) => s + approxTokens(t), 0);
-      batch.forEach((t, j) => (this.cache[this.key(model, t)] = body.result!.data![j]!));
+      batch.forEach((t, j) => (this.cache[this.key(model, t)] = vectors[j]!));
       writeFileSync(this.cachePath, JSON.stringify(this.cache));
     }
     return texts.map((t) => this.cache[this.key(model, t)]!);
   }
+}
+
+/**
+ * Workers AI embedding responses come in two shapes:
+ *  - bge models:        { shape: [n, d], data: number[][] }
+ *  - embeddinggemma-2:  { object: 'list', data: [{ index, embedding: number[] }] }  (OpenAI-style)
+ */
+export function parseEmbeddings(result: unknown): number[][] | null {
+  const data = (result as { data?: unknown } | undefined)?.data;
+  if (!Array.isArray(data) || data.length === 0) return null;
+  if (Array.isArray(data[0])) return data as number[][];
+  const items = data as { index?: number; embedding?: unknown }[];
+  if (items.every((d) => Array.isArray(d.embedding))) {
+    return [...items].sort((a, b) => (a.index ?? 0) - (b.index ?? 0)).map((d) => d.embedding as number[]);
+  }
+  return null; // e.g. base64 encoding_format, not used here
 }
 
 /** Rough token estimate (Bangla script tokenizes denser than English). */
