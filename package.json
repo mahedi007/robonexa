@@ -1,0 +1,19 @@
+{
+  "name": "robonexa",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "lint": "node scripts/check-brand.mjs && node scripts/check-secrets.mjs",
+    "db:test": "bash supabase/tests/run-local.sh",
+    "eval:embeddings": "pnpm --filter @robonexa/embedding-eval run eval"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0"
+  }
+}
