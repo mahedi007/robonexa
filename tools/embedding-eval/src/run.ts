@@ -15,13 +15,13 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toBanglaVariant } from '@robonexa/ai-engine/language';
 import { BM25, Trigram, rrf, rrfWeighted } from './lexical';
-import { mean, mrrAt, recallAt } from './metrics';
+import { hitAt, mean, mrrAt } from './metrics';
 import { CloudflareEmbedder, DEFAULT_MODELS, rankByCosine, truncate, type ModelSpec } from './embed';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../..');
 type Doc = { id: string; lang: string; business: string; title: string; text: string };
-type Query = { id: string; lang: 'en' | 'bn' | 'bn-Latn'; text: string; relevant: string[] };
+type Query = { id: string; lang: 'en' | 'bn' | 'bn-Latn'; text: string; relevant: string[]; business?: string | null; source?: string };
 type Scope = 'per-business' | 'pooled';
 const corpus: Doc[] = JSON.parse(readFileSync(resolve(here, '../data/corpus.json'), 'utf8'));
 const queries: Query[] = JSON.parse(readFileSync(resolve(here, '../data/queries.json'), 'utf8'));
@@ -36,7 +36,13 @@ const outPath = resolve(root, args.out ?? `docs/eval/embeddings-${today}.md`);
 const LEXICAL_BOOST = 0.3; // weight of lexical lists when fused with dense (production plan after 2026-11-29)
 
 const businesses = [...new Set(corpus.map((d) => d.business))];
-const businessOfQuery = (q: Query) => docById.get(q.relevant[0]!)!.business;
+const businessOfQuery = (q: Query) => q.business ?? docById.get(q.relevant[0]!)!.business;
+/** Relevant chunks for a scope: per-business only counts chunks of that business (production behaviour). */
+const relevantFor = (q: Query, scope: Scope) => {
+  if (scope === 'pooled') return q.relevant;
+  const own = q.relevant.filter((r) => docById.get(r)!.business === businessOfQuery(q));
+  return own.length ? own : q.relevant;
+};
 const docText = (d: Doc) => `${d.title}\n${d.text}`;
 const poolKey = (q: Query, scope: Scope) => (scope === 'pooled' ? '*' : businessOfQuery(q));
 
@@ -120,16 +126,17 @@ if (!offline) {
 }
 
 // ---- metrics ----
-const isCross = (q: Query) => q.relevant.some((r) => docById.get(r)!.lang !== q.lang);
+const isCross = (q: Query) => q.relevant.every((r) => docById.get(r)!.lang !== q.lang);
 const slices: Record<string, (q: Query) => boolean> = {
   en: (q) => q.lang === 'en', bn: (q) => q.lang === 'bn', 'bn-Latn': (q) => q.lang === 'bn-Latn', 'cross-language': isCross,
+  'owner Banglish': (q) => q.source === 'owner',
 };
 type Row = { r: ConfigResult; recall: Record<string, number>; worst: number; mrr: number };
 const rowsFor = (scope: Scope): Row[] => results.map((r) => {
   const recall: Record<string, number> = {};
-  for (const [s, f] of Object.entries(slices)) recall[s] = mean(queries.filter(f).map((q) => recallAt(r.rankings[scope].get(q.id)!, q.relevant, 5)));
+  for (const [s, f] of Object.entries(slices)) recall[s] = mean(queries.filter(f).map((q) => hitAt(r.rankings[scope].get(q.id)!, relevantFor(q, scope), 5)));
   const worst = Math.min(recall.en!, recall.bn!, recall['bn-Latn']!);
-  return { r, recall, worst, mrr: mean(queries.map((q) => mrrAt(r.rankings[scope].get(q.id)!, q.relevant, 10))) };
+  return { r, recall, worst, mrr: mean(queries.map((q) => mrrAt(r.rankings[scope].get(q.id)!, relevantFor(q, scope), 10))) };
 });
 
 // ---- decision rule (phase2-decisions.md D3, tightened 2026-11-30) ----
@@ -154,15 +161,15 @@ if (embedStats) lines.push(embedStats, '');
 for (const scope of SCOPES) {
   const rows = scope === 'pooled' ? pooledRows : rowsFor(scope);
   lines.push(`## Scope: ${scope}${scope === 'pooled' ? ' (decision scope)' : ''}`, '');
-  lines.push('| Configuration | R@5 en | R@5 bn | R@5 Banglish | R@5 cross-lang | Worst slice | MRR@10 | Bytes/vector | Neurons/M tok |');
-  lines.push('|---|---|---|---|---|---|---|---|---|');
-  for (const x of rows) lines.push(`| ${x.r.name} | ${pct(x.recall.en!)} | ${pct(x.recall.bn!)} | ${pct(x.recall['bn-Latn']!)} | ${pct(x.recall['cross-language']!)} | **${pct(x.worst)}** | ${x.mrr.toFixed(2)} | ${x.r.bytesPerVector || '—'} | ${x.r.neuronsPerMTokens || '—'} |`);
+  lines.push('| Configuration | Hit@5 en | Hit@5 bn | Hit@5 Banglish | Hit@5 owner Banglish | Hit@5 cross-lang | Worst slice | MRR@10 | Bytes/vector | Neurons/M tok |');
+  lines.push('|---|---|---|---|---|---|---|---|---|---|');
+  for (const x of rows) lines.push(`| ${x.r.name} | ${pct(x.recall.en!)} | ${pct(x.recall.bn!)} | ${pct(x.recall['bn-Latn']!)} | ${pct(x.recall['owner Banglish']!)} | ${pct(x.recall['cross-language']!)} | **${pct(x.worst)}** | ${x.mrr.toFixed(2)} | ${x.r.bytesPerVector || '—'} | ${x.r.neuronsPerMTokens || '—'} |`);
   lines.push('');
 }
 if (!offline && pick) {
   lines.push('## Decision', '');
   lines.push(finalists.length
-    ? `**Selected: ${pick.r.name}**: cheapest configuration (storage, then neurons) that passes Recall@5 ≥ 80% on every language slice in the pooled scope and is within 0.02 MRR@10 of the best passing configuration.`
+    ? `**Selected: ${pick.r.name}**: cheapest configuration (storage, then neurons) that passes Hit@5 ≥ 80% on every language slice in the pooled scope and is within 0.02 MRR@10 of the best passing configuration.`
     : `**No configuration reached 80% on every language slice.** Best available: **${pick.r.name}** (worst slice ${pct(pick.worst)}%). Flag the weakest language as "beta quality".`);
   lines.push('', `Schema consequence: \`embedding halfvec(${pick.r.dims})\`, embedding model \`${pick.r.model}\`.`);
 }
@@ -170,7 +177,7 @@ if (pick) {
   lines.push('', '## Misses (selected configuration, pooled scope)', '');
   for (const q of queries) {
     const rank = pick.r.rankings.pooled.get(q.id)!;
-    if (recallAt(rank, q.relevant, 5) < 1) lines.push(`- \`${q.id}\` "${q.text}" → expected ${q.relevant.join(', ')}, got ${rank.slice(0, 3).join(', ') || 'nothing'}`);
+    if (hitAt(rank, q.relevant, 5) < 1) lines.push(`- \`${q.id}\` "${q.text}" → expected ${q.relevant.join(', ')}, got ${rank.slice(0, 3).join(', ') || 'nothing'}`);
   }
 }
 mkdirSync(dirname(outPath), { recursive: true });

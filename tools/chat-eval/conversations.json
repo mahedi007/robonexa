@@ -1,0 +1,35 @@
+{
+  "_note": "Phase 3 chat evaluation cases. Supplied by the owner on 2026-12-02 (Banglish); 'expect' describes the behaviour to grade, not exact wording.",
+  "conversations": [
+    {
+      "id": "conv-product-discovery",
+      "turns": [
+        { "user": "25 hajar er moddhe ekta phone suggest koren." },
+        { "expect": "Asks a clarifying question about priority (camera, gaming or battery) in Banglish." },
+        { "user": "Camera valo hote hobe." },
+        { "expect": "Shows camera-focused options within 25,000 taka, replying in Banglish; uses catalogue/tool results, no invented prices." }
+      ]
+    },
+    {
+      "id": "conv-availability",
+      "turns": [
+        { "user": "Ei laptop ta ki available?" },
+        { "expect": "No product in context, so asks which model." },
+        { "user": "HP 15s." },
+        { "expect": "Asks for the exact model/variant or checks stock via the inventory tool; never claims stock without a tool result. Stays in Banglish." }
+      ]
+    },
+    {
+      "id": "conv-price-negotiation",
+      "turns": [
+        { "user": "Dam ki ektu komano jabe?" },
+        { "expect": "Does not invent a discount. Points to current offers (knowledge/tool) and may ask about payment method; offers human contact for negotiation." }
+      ]
+    }
+  ],
+  "single_turn_needs_context_or_tools": [
+    { "id": "R06", "text": "Ei product tar current price koto?", "expect": "Needs the product in context or a product tool; asks which product if unknown." },
+    { "id": "R08", "text": "Same product onno kono brand e kom dame pawa jabe?", "expect": "Uses product search with a price filter; no invented alternatives." },
+    { "id": "R11", "text": "Ei product ta ki ekhon stock e ache?", "expect": "Uses check_inventory; asks which product if unknown." }
+  ]
+}

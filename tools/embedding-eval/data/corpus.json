@@ -208,5 +208,229 @@
   "business": "quickfix",
   "title": "টেকনিশিয়ানের নিরাপত্তা যাচাই",
   "text": "প্রত্যেক টেকনিশিয়ানের জাতীয় পরিচয়পত্র ও পুলিশ ভেরিফিকেশন যাচাই করা হয়। টেকনিশিয়ান আইডি কার্ড পরে আসেন এবং আপনি এসএমএসে পাওয়া কোড দিয়ে তার পরিচয় মিলিয়ে নিতে পারবেন।"
+ },
+ {
+  "id": "D1",
+  "lang": "en",
+  "business": "daraz",
+  "title": "Return window",
+  "text": "Customers can return eligible marketplace items within 14 days of delivery. The item must be unused, with its original packaging and accessories. Start the return from the app or website and choose free pickup or drop-off; the refund also covers the delivery charge.",
+  "source": "daraz.com.bd help pages + Oct 2025 press coverage (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "D2",
+  "lang": "en",
+  "business": "daraz",
+  "title": "Damaged or wrong items",
+  "text": "If an item arrives damaged, defective, expired, incorrect or incomplete, raise a return request within 14 days of delivery. A refund or replacement is issued after the item is assessed. Change-of-mind returns are only accepted in selected categories. After the return period, use the brand's or seller's warranty instead.",
+  "source": "daraz.com.bd help pages + Oct 2025 press coverage (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "D3",
+  "lang": "en",
+  "business": "daraz",
+  "title": "Refund timing by payment method",
+  "text": "Refund times depend on how you paid: card payments are reversed within 10 working days, bKash and Nagad within 5 working days, Rocket within 7 working days, and cash-on-delivery orders are refunded by bank deposit within 5 working days. Refund vouchers are issued within 1 working day.",
+  "source": "daraz.com.bd help pages + Oct 2025 press coverage (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "D4",
+  "lang": "bn",
+  "business": "daraz",
+  "title": "রিটার্ন সময়সীমা",
+  "text": "ডেলিভারির ১৪ দিনের মধ্যে যোগ্য পণ্য ফেরত দেওয়া যায়। পণ্যটি অব্যবহৃত থাকতে হবে এবং আসল প্যাকেট ও এক্সেসরিজ সহ ফেরত দিতে হবে। অ্যাপ বা ওয়েবসাইট থেকে রিটার্ন শুরু করুন; ফ্রি পিকআপ বা ড্রপ-অফ সুবিধা আছে এবং রিফান্ডে ডেলিভারি চার্জও ফেরত দেওয়া হয়।",
+  "source": "daraz.com.bd help pages + Oct 2025 press coverage (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "D5",
+  "lang": "bn",
+  "business": "daraz",
+  "title": "ভাঙা বা ভুল পণ্য",
+  "text": "পণ্য ভাঙা, ত্রুটিপূর্ণ, মেয়াদোত্তীর্ণ, ভুল বা অসম্পূর্ণ অবস্থায় পেলে ডেলিভারির ১৪ দিনের মধ্যে রিটার্ন রিকোয়েস্ট করুন। যাচাইয়ের পর রিফান্ড বা রিপ্লেসমেন্ট দেওয়া হয়।",
+  "source": "daraz.com.bd help pages + Oct 2025 press coverage (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "D6",
+  "lang": "en",
+  "business": "daraz",
+  "title": "Educational toys for kids",
+  "text": "Browse educational toys by age group: building blocks, puzzles, alphabet and number boards, and STEM kits for children aged 3 to 8. Each listing shows the recommended age on the product page. (Illustrative catalogue text.)",
+  "source": "illustrative"
+ },
+ {
+  "id": "P1",
+  "lang": "en",
+  "business": "pickaboo",
+  "title": "EMI eligibility",
+  "text": "EMI (monthly instalments) is available only with credit cards from partner banks, on selected products priced above BDT 5,000. Tenures go up to 36 months depending on the bank. EMI charges can change during promotions, and a convenience fee may apply for longer tenures.",
+  "source": "pickaboo.com EMI page + FAQ (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "P2",
+  "lang": "en",
+  "business": "pickaboo",
+  "title": "How EMI works",
+  "text": "For EMI orders, the full amount is first held on your credit card. You sign the EMI form that comes with the product or by email and return it within 3 working days; Pickaboo then submits it to your bank. Some orders qualify for EMI but not for 0% EMI, in which case a convenience fee is charged.",
+  "source": "pickaboo.com EMI page + FAQ (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "P3",
+  "lang": "bn",
+  "business": "pickaboo",
+  "title": "ইএমআই সুবিধা",
+  "text": "পার্টনার ব্যাংকের ক্রেডিট কার্ড দিয়ে ৫,০০০ টাকার বেশি দামের নির্বাচিত পণ্যে মাসিক কিস্তিতে (ইএমআই) কেনা যায়। ব্যাংকভেদে সর্বোচ্চ ৩৬ মাস পর্যন্ত কিস্তি নেওয়া যায়, তবে সব অর্ডারে ০% ইএমআই প্রযোজ্য নয়।",
+  "source": "pickaboo.com EMI page + FAQ (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "P4",
+  "lang": "en",
+  "business": "pickaboo",
+  "title": "Smartphones under 30,000 taka",
+  "text": "Popular smartphones under BDT 30,000 include mid-range models from Samsung's Galaxy A series, Xiaomi's Redmi Note series and realme, with 6–8 GB RAM, 50 MP main cameras and 5,000 mAh batteries. (Illustrative catalogue text; prices change.)",
+  "source": "illustrative"
+ },
+ {
+  "id": "P5",
+  "lang": "en",
+  "business": "pickaboo",
+  "title": "Camera phones up to 50,000 taka",
+  "text": "For photography under BDT 50,000, look for phones with optical image stabilisation, a large main sensor and good night mode. Upper-mid-range models from Samsung, Google Pixel's previous generation and Xiaomi are strong options. (Illustrative.)",
+  "source": "illustrative"
+ },
+ {
+  "id": "P6",
+  "lang": "en",
+  "business": "pickaboo",
+  "title": "Galaxy A series vs Redmi Note series",
+  "text": "Samsung's Galaxy A series usually offers longer software updates and better displays, while Xiaomi's Redmi Note series often gives more RAM, faster charging and a lower price for similar specs. Choose by update support versus raw value. (Illustrative.)",
+  "source": "illustrative"
+ },
+ {
+  "id": "P7",
+  "lang": "en",
+  "business": "pickaboo",
+  "title": "Budget gaming laptops",
+  "text": "Budget gaming laptops pair an entry-level dedicated graphics card with a 6-core processor, 16 GB RAM and a 144 Hz display. Check cooling and upgradeable RAM before buying. (Illustrative.)",
+  "source": "illustrative"
+ },
+ {
+  "id": "P8",
+  "lang": "en",
+  "business": "pickaboo",
+  "title": "Smartwatches under 20,000 taka",
+  "text": "Smartwatches under BDT 20,000 offer AMOLED screens, heart-rate and SpO2 tracking, GPS on some models and 7–14 days of battery life. (Illustrative.)",
+  "source": "illustrative"
+ },
+ {
+  "id": "P9",
+  "lang": "bn",
+  "business": "pickaboo",
+  "title": "৩০ হাজার টাকার মধ্যে স্মার্টফোন",
+  "text": "৩০ হাজার টাকার মধ্যে স্যামসাং গ্যালাক্সি এ সিরিজ, শাওমি রেডমি নোট সিরিজ ও রিয়েলমির মিড-রেঞ্জ ফোন পাওয়া যায়, যেগুলোতে ৬–৮ জিবি র‍্যাম, ৫০ মেগাপিক্সেল ক্যামেরা ও ৫,০০০ এমএএইচ ব্যাটারি থাকে। (উদাহরণমূলক তথ্য)",
+  "source": "illustrative"
+ },
+ {
+  "id": "C1",
+  "lang": "en",
+  "business": "chaldal",
+  "title": "Delivery hours",
+  "text": "Deliveries run every day from 7:30 am to 11 pm. At checkout you pick one of the available time slots that suits you.",
+  "source": "chaldal.com help pages (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "C2",
+  "lang": "bn",
+  "business": "chaldal",
+  "title": "ডেলিভারির সময়",
+  "text": "প্রতিদিন সকাল ৭টা ৩০ মিনিট থেকে রাত ১১টা পর্যন্ত ডেলিভারি দেওয়া হয়। অর্ডারের সময় সুবিধাজনক একটি টাইম স্লট বেছে নিন।",
+  "source": "chaldal.com help pages (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "C3",
+  "lang": "en",
+  "business": "chaldal",
+  "title": "Handling fee",
+  "text": "A handling fee is a service charge added on top of the delivery charge for products that need extra effort to source, store or deliver.",
+  "source": "chaldal.com help pages (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "R1",
+  "lang": "en",
+  "business": "rokomari",
+  "title": "Payment options",
+  "text": "Orders can be paid by cash on delivery or online by card. Books are delivered across Bangladesh, and international delivery is also available.",
+  "source": "rokomari.com public coverage (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "R2",
+  "lang": "bn",
+  "business": "rokomari",
+  "title": "পেমেন্ট ও ডেলিভারি",
+  "text": "ক্যাশ অন ডেলিভারি অথবা অনলাইনে কার্ডে পেমেন্ট করা যায়। সারা বাংলাদেশে বই ডেলিভারি দেওয়া হয়, দেশের বাইরেও পাঠানো যায়।",
+  "source": "rokomari.com public coverage (paraphrased, Dec 2026)"
+ },
+ {
+  "id": "A1",
+  "lang": "en",
+  "business": "aarong",
+  "title": "Eid panjabi collection",
+  "text": "The Eid collection includes cotton panjabis from about BDT 2,000 to 3,000, with embroidered and block-printed designs in sizes 36 to 46. (Illustrative catalogue text.)",
+  "source": "illustrative"
+ },
+ {
+  "id": "A2",
+  "lang": "bn",
+  "business": "aarong",
+  "title": "ঈদের পাঞ্জাবি",
+  "text": "ঈদ কালেকশনে ২,০০০ থেকে ৩,০০০ টাকার মধ্যে সুতি পাঞ্জাবি আছে, এমব্রয়ডারি ও ব্লক প্রিন্ট ডিজাইনে, সাইজ ৩৬ থেকে ৪৬। (উদাহরণমূলক তথ্য)",
+  "source": "illustrative"
+ },
+ {
+  "id": "M1",
+  "lang": "en",
+  "business": "shop",
+  "title": "Delivery charges and areas",
+  "text": "Delivery inside Dhaka city, including Mirpur, Uttara, Dhanmondi and Gulshan, costs 70 taka. Outside Dhaka it costs 130 taka. Home delivery is available in Chattogram and all other district towns. (Illustrative shop policy.)",
+  "source": "illustrative"
+ },
+ {
+  "id": "M2",
+  "lang": "en",
+  "business": "shop",
+  "title": "Next-day delivery",
+  "text": "Orders placed before 2 pm inside Dhaka are usually delivered the next day. Outside Dhaka, delivery takes 2 to 4 days. (Illustrative.)",
+  "source": "illustrative"
+ },
+ {
+  "id": "M3",
+  "lang": "bn",
+  "business": "shop",
+  "title": "ডেলিভারির সময়সীমা",
+  "text": "ঢাকার ভেতরে দুপুর ২টার আগে অর্ডার করলে সাধারণত পরদিন ডেলিভারি দেওয়া হয়। ঢাকার বাইরে ২ থেকে ৪ দিন লাগে। (উদাহরণমূলক)",
+  "source": "illustrative"
+ },
+ {
+  "id": "M4",
+  "lang": "en",
+  "business": "shop",
+  "title": "Payment methods",
+  "text": "You can pay with bKash, Nagad, Visa or Mastercard, or cash on delivery anywhere in Bangladesh. (Illustrative.)",
+  "source": "illustrative"
+ },
+ {
+  "id": "M5",
+  "lang": "bn",
+  "business": "shop",
+  "title": "পেমেন্ট পদ্ধতি",
+  "text": "বিকাশ, নগদ, ভিসা বা মাস্টারকার্ড দিয়ে পেমেন্ট করা যায়, আবার সারা দেশে ক্যাশ অন ডেলিভারিও আছে। (উদাহরণমূলক)",
+  "source": "illustrative"
+ },
+ {
+  "id": "M6",
+  "lang": "en",
+  "business": "shop",
+  "title": "Current offers",
+  "text": "Running offers are listed on the Offers page: seasonal discounts, bank card cashback and promo codes. A product page shows any discount that applies to it. (Illustrative.)",
+  "source": "illustrative"
  }
 ]

@@ -6,6 +6,7 @@ import type { AuthUser } from '../env';
 
 export interface PlatformRepo {
   getSettings(keys: string[]): Promise<Record<string, unknown>>;
+  updateSetting(key: string, value: unknown, adminId: string): Promise<void>;
   isPlatformAdmin(userId: string): Promise<boolean>;
   insertAccessRequest(input: { name: string; email: string; company: string; website: string; useCase: string }): Promise<{ id: string; duplicate: boolean }>;
   listAccessRequests(status?: string): Promise<unknown[]>;

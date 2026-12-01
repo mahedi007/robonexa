@@ -1,5 +1,7 @@
 # Setup (Phase 2: first version)
 
+> **Deploying for real?** Follow `docs/deployment.md`. It does everything from GitHub Actions and the Cloudflare/Supabase dashboards, with no local tools needed. This file is for running things on your own computer.
+
 Everything here is on free plans and needs no credit card. Steps are marked **[you]** when only you can do them (account owner actions).
 
 ## 0. Local requirements
@@ -79,8 +81,13 @@ npx wrangler deploy --env production
 Fill `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in `wrangler.toml` `[env.production.vars]` (both are safe to commit).
 If the Worker name `robonexa-api` is taken on your account subdomain, change `name` and record it in `PROJECT_STATUS.md`.
 
-## 6. Dashboard (Cloudflare Pages)
-Arrives in Phase 2e. Pages project `robonexa` → `https://robonexa.pages.dev` (if the name is taken, use `robonexa-app`).
+## 6. Dashboard (local)
+```bash
+cd apps/dashboard
+cp ../../.env.example .env.local   # keep the VITE_* lines; fill in dev values
+pnpm dev                            # http://localhost:5173
+```
+Production deploys run on Cloudflare Pages (see `docs/deployment.md`, Part D).
 
 ## 7. Inviting a beta customer (once the dashboard exists)
 Admin → Invitations → New invitation → **Open draft in Gmail** (or Copy link) → send it yourself. The link signs the invitee in once; they set a password and their workspace is created. Password resets work the same way from Admin → Password resets.

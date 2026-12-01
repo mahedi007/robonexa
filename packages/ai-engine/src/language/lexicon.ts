@@ -16,12 +16,15 @@ const strong = `ami amra amar amader apni apnara apnar apnader tumi tomar tomra 
   dhonnobad dhonyobad shuvo suvo bhai vai apu bhaiya vaiya
   taka tk daam dam doikkhon dokan kinbo kinte kinben bikri
   parben parbo pari paren parbe janaben janan janabo bolen bolben bolun dekhan dekhte
+  hajar hazar takar pochondo posondo cholche choltese komano kombe bochor bochorer baccha bacchar dhakar
+  ekhane okhane hole hoile hote kora pete upor onno dame ashle thake khola
   theke jonno jnno shathe sathe moddhe niche upore pore age`;
 const weak = `na ta ti te ke ei oi o e er ar ba r`;
 for (const w of strong.split(/\s+/).filter(Boolean)) BANGLISH_WEIGHTS[w] = 2;
 for (const w of weak.split(/\s+/).filter(Boolean)) BANGLISH_WEIGHTS[w] ??= 0.5;
 // Words that are also common English words: downgrade so English text isn't misread.
-for (const w of ['dam', 'pore', 'age', 'ache', 'kore', 'tin', 'char', 'den', 'pai', 'jay', 'se', 'kon', 'ase', 'bolen'])
+// 'ache' stays strong: in Banglish it ends most availability questions ("available ache?").
+for (const w of ['dam', 'pore', 'age', 'kore', 'tin', 'char', 'den', 'pai', 'jay', 'se', 'kon', 'ase', 'bolen', 'hole', 'dame', 'din'])
   BANGLISH_WEIGHTS[w] = 1;
 
 export const ENGLISH_STOPWORDS = new Set(

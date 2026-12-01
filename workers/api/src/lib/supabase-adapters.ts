@@ -19,6 +19,10 @@ export class SupabasePlatformRepo implements PlatformRepo {
     const rows = must(await this.db.from('platform_settings').select('key, value').in('key', keys)) as { key: string; value: unknown }[];
     return Object.fromEntries(rows.map((r) => [r.key, r.value]));
   }
+  async updateSetting(key: string, value: unknown, adminId: string) {
+    must(await this.db.from('platform_settings').upsert({ key, value, updated_by: adminId }));
+    await this.audit({ actorId: adminId, actorType: 'admin', action: 'platform_settings.updated', targetType: 'platform_setting', targetId: key });
+  }
   async isPlatformAdmin(userId: string) {
     const rows = must(await this.db.from('platform_admins').select('user_id').eq('user_id', userId).limit(1));
     return (rows as unknown[]).length === 1;

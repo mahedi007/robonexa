@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { AppError, CreateInvitationInput } from '@robonexa/shared';
+import { AppError, CreateInvitationInput, REGISTRATION_MODES } from '@robonexa/shared';
 import type { AppEnv } from '../app';
 import { requirePlatformAdmin, requireUser } from '../middleware/core';
 import { manualDelivery } from '../lib/email';
@@ -69,4 +69,33 @@ adminRoutes.post('/password-resets/:id/link', async (c) => {
   const link = await deps.authAdmin.generateLink('recovery', req.email, `${c.env.DASHBOARD_URL.replace(/\/$/, '')}/reset-password`);
   await deps.platform.audit({ actorId: admin.id, actorType: 'admin', action: 'password_reset.link_generated', targetType: 'password_reset_request', targetId: c.req.param('id') });
   return c.json({ delivery: manualDelivery(await loadBrand(c), 'password_recovery', req.email, { link }) });
+});
+
+// ---------------- Platform settings (branding + registration) ----------------
+const BrandingPatch = z.object({
+  name: z.string().trim().min(1).max(60),
+  shortName: z.string().trim().min(1).max(24),
+  supportEmail: z.string().trim().toLowerCase().email().max(254).nullable().optional(),
+  accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  poweredByText: z.string().trim().max(60).optional(),
+}).strict();
+const RegistrationPatch = z.object({
+  mode: z.enum(REGISTRATION_MODES),
+  team_invites_require_admin_approval: z.boolean(),
+}).strict();
+const EDITABLE = { branding: BrandingPatch, registration: RegistrationPatch } as const;
+
+adminRoutes.get('/settings', async (c) => {
+  const s = await c.var.deps.platform.getSettings(['branding', 'registration']);
+  return c.json({ branding: s.branding ?? {}, registration: s.registration ?? { mode: 'invite_only', team_invites_require_admin_approval: true } });
+});
+
+adminRoutes.patch('/settings/:key', async (c) => {
+  const key = c.req.param('key');
+  if (!(key in EDITABLE)) throw new AppError('not_found', 'Unknown setting');
+  const patch = EDITABLE[key as keyof typeof EDITABLE].parse(await c.req.json());
+  const current = ((await c.var.deps.platform.getSettings([key]))[key] ?? {}) as Record<string, unknown>;
+  // Merge so keys the UI doesn't edit (e.g. registration.default_plan) are preserved.
+  await c.var.deps.platform.updateSetting(key, { ...current, ...patch }, c.get('user').id);
+  return c.json({ ok: true });
 });

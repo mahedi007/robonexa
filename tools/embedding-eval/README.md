@@ -20,6 +20,4 @@ cached in `results/cache.json` (git-ignored), so re-runs are free. The report go
 - `data/corpus.json`: knowledge chunks `{id, lang, business, title, text}`
 - `data/queries.json`: `{id, lang: en|bn|bn-Latn, text, relevant: [chunk ids]}`
 
-The current data is a **draft** about three fictional businesses. Before the decision is final, add:
-1. Chunks from 3–5 real Bangladeshi business pages (English + Bangla)
-2. ~20 real Banglish questions from the owner, each labelled with its relevant chunk id(s)
+Data (Dec 2026): 30 draft chunks about three fictional businesses + 28 chunks from real Bangladeshi sites (Daraz, Pickaboo, Chaldal, Rokomari policies, paraphrased with a `source` field; catalogue text marked `illustrative`), and 141 queries including the owner's 17 retrieval-type Banglish questions with English/Bangla equivalents. Metric: Hit@5 (any relevant chunk in the top 5).

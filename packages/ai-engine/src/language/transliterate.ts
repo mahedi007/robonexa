@@ -27,6 +27,10 @@ const BANGLISH_DICT: Record<string, string> = {
   parben: 'পারবেন', parbo: 'পারবো', pari: 'পারি', janaben: 'জানাবেন', janan: 'জানান',
   bolen: 'বলেন', bolben: 'বলবেন', dekhan: 'দেখান', dekhte: 'দেখতে', theke: 'থেকে',
   jonno: 'জন্য', jnno: 'জন্য', sathe: 'সাথে', shathe: 'সাথে', moddhe: 'মধ্যে', age: 'আগে', pore: 'পরে',
+  hajar: 'হাজার', hazar: 'হাজার', takar: 'টাকার', tar: 'টার', din: 'দিন', hole: 'হলে', kora: 'করা', korle: 'করলে',
+  hote: 'হতে', komano: 'কমানো', pochondo: 'পছন্দ', upor: 'উপর', cholche: 'চলছে', dame: 'দামে', onno: 'অন্য',
+  bochor: 'বছর', bochorer: 'বছরের', baccha: 'বাচ্চা', bacchar: 'বাচ্চার', dhakar: 'ঢাকার', pete: 'পেতে',
+  ekhane: 'এখানে', ashle: 'আসলে', khola: 'খোলা', thake: 'থাকে', vitore: 'ভিতরে', baire: 'বাইরে',
   na: 'না', ta: 'টা', ti: 'টি', ei: 'এই', oi: 'ওই', er: 'এর', ar: 'আর', ba: 'বা', e: 'এ', te: 'তে',
 };
 

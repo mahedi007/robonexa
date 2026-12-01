@@ -48,6 +48,33 @@ describe('detectLanguage', () => {
   });
 });
 
+// Real customer-style questions supplied by the owner (Dec 2026), incl. stray Bangla characters typed mid-word.
+const ownerBanglish = [
+  'Bhai, 30 hajar takar moddhe valo ekta smartphone suggest koren.', '50k er moddhe best camera phone konta?',
+  'Amar jonno ekta budget gaming laptop suggest koren.', '5 bochorer bacchar jonno educational toys ache?',
+  'Eid er jonno 3000 takar moddhe valo ekta panjabi dekhান.', 'Ei product tar current price koto?',
+  'Samsung A series ar Redmi Note series er moddhe konta better?', 'Same product onno kono brand e kom dame pawa jabe?',
+  '20k er moddhe best smartwatch konta?', 'Ei product er upor kono discount ba offer cholche?',
+  'Ei product ta ki ekhon stock e ache?', 'Dhakar moddhe delivery pete koto din lagbe?',
+  'Chittagong e ki home delivery available?', 'Ajke order korle kalke delivery pabo?',
+  'Amar location Mirpur 10, ekhane delivery charge koto?', 'Bkash diye payment kora jabe?',
+  'Cash on delivery available ache?', 'Credit card diye ki 0% EMI te kinte parbo?',
+  'Product pochondo na hole return korte parbo?', 'Product damaged ashলে replacement pabo naki refund?',
+  '25 hajar er moddhe ekta phone suggest koren.', 'Camera valo hote hobe.', 'Ei laptop ta ki available?',
+  'Dam ki ektu komano jabe?',
+];
+describe('owner-supplied Banglish questions', () => {
+  for (const q of ownerBanglish) it(q, () => expect(detectLanguage(q).lang).toBe('bn-Latn'));
+  it('a bare model name inherits the conversation language', () => {
+    expect(detectLanguage('HP 15s.', { previous: 'bn-Latn' }).lang).toBe('bn-Latn');
+  });
+  it('transliterates the common words in these questions', () => {
+    expect(toBanglaVariant('Dhakar moddhe delivery pete koto din lagbe?')).toBe('ঢাকার মধ্যে ডেলিভারি পেতে কত দিন লাগবে?');
+    expect(toBanglaVariant('Bhai, 30 hajar takar moddhe valo ekta smartphone suggest koren.'))
+      .toBe('ভাই, 30 হাজার টাকার মধ্যে ভালো একটা smartphone suggest করেন.');
+  });
+});
+
 describe('dominantLanguage', () => {
   it('weights recent messages', () => {
     expect(dominantLanguage(['en', 'en', 'bn-Latn', 'bn-Latn', 'bn-Latn'])).toBe('bn-Latn');
@@ -61,7 +88,7 @@ describe('transliteration', () => {
     expect(transliterateWord('taka')).toBe('টাকা');
   });
   it('applies phonetic rules for unknown Banglish words', () => {
-    expect(transliterateWord('khola')).toBe('খলা'); // inherent-vowel rule; dictionary would give খোলা
+    expect(transliterateWord('ghor')).toBe('ঘর'); // gh → ঘ, inherent vowel, r → র
     expect(transliterateWord('bari')).toBe('বারি');
   });
   it('builds a Bangla-script variant and keeps English words', () => {
