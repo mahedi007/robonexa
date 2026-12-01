@@ -1,0 +1,49 @@
+name: deploy-api
+# Run manually: Actions → deploy-api → Run workflow. Deploys workers/api to Cloudflare Workers (free plan).
+# Secrets: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" template), CF_ACCOUNT_ID, SUPABASE_URL,
+#          SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, DASHBOARD_URL, PLATFORM_OWNER_EMAIL
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets are set
+        env:
+          A: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          B: ${{ secrets.CF_ACCOUNT_ID }}
+          C: ${{ secrets.SUPABASE_URL }}
+          D: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          E: ${{ secrets.SUPABASE_SECRET_KEY }}
+          F: ${{ secrets.DASHBOARD_URL }}
+        run: |
+          missing=""
+          [ -z "$A" ] && missing="$missing CLOUDFLARE_API_TOKEN"; [ -z "$B" ] && missing="$missing CF_ACCOUNT_ID"
+          [ -z "$C" ] && missing="$missing SUPABASE_URL"; [ -z "$D" ] && missing="$missing SUPABASE_PUBLISHABLE_KEY"
+          [ -z "$E" ] && missing="$missing SUPABASE_SECRET_KEY"; [ -z "$F" ] && missing="$missing DASHBOARD_URL"
+          if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing"; exit 1; fi
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Deploy Worker with secrets
+        working-directory: workers/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+          PLATFORM_OWNER_EMAIL: ${{ secrets.PLATFORM_OWNER_EMAIL }}
+        run: |
+          umask 077
+          node -e 'const e=process.env; require("fs").writeFileSync(".secrets.json", JSON.stringify({SUPABASE_SECRET_KEY:e.SUPABASE_SECRET_KEY, PLATFORM_OWNER_EMAIL:e.PLATFORM_OWNER_EMAIL||""}))'
+          DASH="${DASHBOARD_URL%/}"
+          npx --yes wrangler@4 deploy --env production --secrets-file .secrets.json \
+            --var "SUPABASE_URL:${SUPABASE_URL%/}" \
+            --var "SUPABASE_PUBLISHABLE_KEY:${SUPABASE_PUBLISHABLE_KEY}" \
+            --var "DASHBOARD_URL:${DASH}" \
+            --var "DASHBOARD_ORIGINS:${DASH},http://localhost:5173"
+          rm -f .secrets.json
