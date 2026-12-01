@@ -7,6 +7,7 @@ Built for a $0 start on Cloudflare (Pages, Workers, Workers AI, Queues, Durable 
 ## Docs
 | Doc | What's in it |
 |---|---|
+| [docs/deployment.md](docs/deployment.md) | **Step-by-step deployment** (Supabase, API Worker, dashboard) |
 | [docs/phase2-decisions.md](docs/phase2-decisions.md) | Name/branding, email, languages (EN/BN/Banglish), invite-only beta |
 | [docs/architecture.md](docs/architecture.md) | Product & system architecture, ADRs, diagrams, folder structure, UI direction |
 | [docs/database.md](docs/database.md) | ER diagram, tables, RLS & tenant isolation, indexes, quota functions |

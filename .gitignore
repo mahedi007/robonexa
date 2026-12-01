@@ -11,3 +11,4 @@ coverage/
 tools/embedding-eval/results/*.json
 !tools/embedding-eval/results/.gitkeep
 supabase/.temp/
+.secrets.json

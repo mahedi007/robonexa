@@ -1,36 +1,43 @@
 # PROJECT_STATUS
 
-_Last updated: 29 Nov 2026. Phase 2 in progress (2a–2d built and tested; 2b live run and 2e dashboard pending)._
+_Last updated: 2 Dec 2026. Phase 2 code complete; waiting for the first deployment (docs/deployment.md)._
 
 ## Current phase: Phase 2 — Foundation
 | Step | Status | Notes |
 |---|---|---|
 | 2a Repo & tooling, BrandConfig | ✅ Done | pnpm monorepo, strict TS, Vitest, CI workflow, brand-name lint, secret/personal-data scan |
-| 2b Language detector + embedding eval | 🟡 Harness done, **live run blocked** | Needs `CF_ACCOUNT_ID` + `CF_API_TOKEN`. Offline lexical baseline done (see below) |
-| 2c Database | ✅ Done (except vector columns) | 7 migrations, seed, admin bootstrap, 73 SQL checks + concurrency test passing on Postgres 16. Vector columns wait for the 2b decision |
+| 2b Language detector + embedding eval | ✅ Done (provisional dimension) | Live run 29 Nov via GitHub Actions: **embeddinggemma-2 @512** chosen. Re-run with real pages to confirm the dimension |
+| 2c Database | ✅ Done | 8 migrations (incl. `halfvec(512)` + HNSW), seed, admin bootstrap. 73 SQL checks + concurrency test pass locally; vector test (`40_vectors.sql`) runs in CI on Postgres 16 + pgvector |
 | 2d API Worker | ✅ Done | Hono, Supabase JWKS auth, CORS, errors, rate limiting (SQLite DO), public + me + admin invitation/reset routes, 19 tests |
-| 2e Dashboard shell | ⏳ Next session | Auth screens (accept-invite, forgot password, request access), app shell, super-admin invitations |
-| 2f Docs & config | 🟡 Partly done | `.env.example`, `docs/setup.md` (v1). `docs/deployment.md` comes with 2e |
+| 2e Dashboard shell | ✅ Built, **not yet seen in a browser** | Login, accept-invite, forgot/reset password, request access, invite-required, app shell + honest empty states, profile + team (invite → admin approval), admin: invitations, access requests, team approvals, password resets, platform settings (branding, registration mode). 8 UI tests |
+| 2f Docs & deploy | ✅ Done | `docs/deployment.md` (step by step), GitHub Actions: `db-migrate` (migrations + seed + admin bootstrap, re-runnable), `deploy-api` (Worker + secrets). Dashboard deploys via Cloudflare Pages Git integration |
 
 ## Test results (this session, local)
 | Suite | Result |
 |---|---|
-| `pnpm test` (shared, ai-engine, api) | 46 passed (4 brand, 23 language, 19 API) |
+| `pnpm test` | 88 passed (4 shared, 49 language, 22 API, 8 dashboard, 5 eval) |
 | `pnpm typecheck` | all packages pass |
 | `pnpm lint` (brand + secrets) | pass |
 | `pnpm db:test` | 7 migrations + seed apply cleanly; 41 assertions + 32 must-fail checks pass; 25 concurrent quota requests at cap 5 → exactly 5 granted |
 
 The DB tests run on plain Postgres 16 with stand-ins for Supabase's auth roles (`supabase/tests/00_supabase_stubs.sql`). **They haven't run on a real Supabase project yet.** That happens when `supabase db push` runs against `robonexa-dev`.
 
-## Embedding evaluation: preliminary (offline, lexical only)
-Draft dataset: 30 chunks, 90 queries (30 EN / 30 BN / 30 Banglish), 60 cross-language.
-| Configuration | R@5 EN | R@5 BN | R@5 Banglish |
-|---|---|---|---|
-| Keyword (FTS) | 50% | 50% | 47% |
-| + trigram | 50% | 50% | 50% |
-| + Banglish→Bangla variant | 50% | 50% | **83%** |
+## Real-content test data (2 Dec 2026)
+- Owner supplied 5 real BD sites + 20 Banglish questions + 3 conversation scenarios.
+- Eval set is now 58 chunks / 141 queries: policies from Daraz, Pickaboo, Chaldal, Rokomari, paraphrased with sources; catalogue chunks marked illustrative; 17 owner questions × EN/BN/Banglish. 3 questions need product context/tools and moved to `tools/chat-eval/` with the conversations (Phase 3).
+- Language detector: 24/24 owner questions detected as Banglish after lexicon fixes (`ache` restored as a strong marker); dictionary extended (hajar, takar, Dhakar→ঢাকার, …).
+- **Re-run `embedding-eval` after uploading** to confirm 512 dims on the harder pooled set.
 
-The rule-based transliteration variant clearly helps Banglish. The 50% ceiling is expected: keyword search can't cross languages, so the dense models must close that gap. **No model decision yet.**
+## Embedding evaluation result (29 Nov 2026, `docs/eval/embeddings-2026-11-29.md`)
+| Configuration | R@5 EN | R@5 BN | R@5 Banglish | Cross-lang | Neurons/M tok |
+|---|---|---|---|---|---|
+| Keyword + trigram + Banglish variant | 50% | 50% | 83% | 42% | 0 |
+| **embeddinggemma-2 dense (any dim)** | **100%** | **100%** | **100%** | **100%** | **154** |
+| embeddinggemma-2 equal-weight hybrid | 83% | 90% | 100% | 87% | 154 |
+| bge-m3 dense | 100% | 100% | 93% | 97% | 1,075 |
+
+Decision: **embeddinggemma-2, 512 dims, dense-led retrieval with a 0.3 lexical boost**. The full run cost ≈5 neurons.
+Caveat: the draft dataset is small (10 chunks per business), so the dimension choice needs confirming on real content.
 
 ## Decisions (owner, 29 Nov 2026), see `docs/phase2-decisions.md`
 D1 name RoboNexa (provisional, configurable) · D2 personal Gmail = admin only; manual invite/reset links; `EmailProvider` for later · D3 EN/BN/Banglish with eval-first embeddings · D4 invite-only with admin approval.
@@ -46,18 +53,19 @@ D1 name RoboNexa (provisional, configurable) · D2 personal Gmail = admin only; 
 - An `invite` link for an email that already has an account falls back to a magic link.
 
 ## Needed from the owner
-1. **Cloudflare account ID + a Workers AI API token** → unblocks the live embedding eval (2b)
+1. ~~Cloudflare account ID + Workers AI token~~ ✅ done (stored as GitHub secrets)
 2. **3–5 real Bangladeshi business pages (EN + BN) and ~20 real Banglish questions** → makes the eval decision trustworthy
 3. GitHub repo `robonexa`; 2 Supabase projects with sign-ups off (steps in `docs/setup.md`)
 
 ## Known issues / risks
-- pgvector is not installed in the local test Postgres; vector columns get tested on Supabase after the eval.
+- pgvector isn't installed in this build environment, so `40_vectors.sql` has only run in CI (pgvector image). Confirm it's green after upload.
 - `RateLimiter` Durable Object not yet exercised in `wrangler dev` (unit tests use the in-memory limiter).
 - The draft eval dataset is synthetic; results must be re-run with real content.
 
 ## Next steps
-1. 2e: dashboard shell (Vite + React + Tailwind + shadcn): login, accept-invite, forgot/reset password, request access, invite-required, app shell + empty states, super-admin Invitations / Access requests / Password resets / Team approvals / Branding / Registration mode
-2. 2b live: run the eval with your account → generate the embeddings migration
+0. **Owner: deploy following `docs/deployment.md`**, then run the Part F end-to-end test
+1. ~~2e: dashboard shell~~ done (Vite + React + Tailwind + shadcn): login, accept-invite, forgot/reset password, request access, invite-required, app shell + empty states, super-admin Invitations / Access requests / Password resets / Team approvals / Branding / Registration mode
+2. Re-run the eval with real pages + Banglish questions (pooled scope) to confirm 512
 3. First deploy to `robonexa-dev` + `wrangler dev` smoke test; write `docs/deployment.md`
 
 ## Verification log
@@ -68,4 +76,4 @@ D1 name RoboNexa (provisional, configurable) · D2 personal Gmail = admin only; 
 | 2026-11-29 | Migrations, RLS, invite-only, quotas, concurrency | Pass on local Postgres 16 (Supabase stubs) |
 | 2026-11-29 | API auth (ES256 JWKS), CORS, rate limits, admin gating | Pass (unit tests, fake data stores) |
 | — | Migrations on real Supabase | Not yet |
-| — | Live embedding eval | Blocked: needs Cloudflare token |
+| 2026-11-29 | Live embedding eval (Workers AI, via GitHub Actions) | embeddinggemma-2 100% all slices; bge-m3 93% Banglish |
