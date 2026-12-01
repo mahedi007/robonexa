@@ -115,6 +115,13 @@ The cheapest candidate chat model may be weak in Bangla. The Phase 3 model eval 
 
 ---
 
+### D3 outcome (29–30 Nov 2026), see `docs/eval/embeddings-2026-11-29.md`
+- **Embedding model locked: `@cf/google/embeddinggemma-2`.** It scored 100% Recall@5 on English, Bangla, Banglish and cross-language queries at every dimension tested. `bge-m3` was weaker on Banglish (93%) at 7× the neurons and 4× the storage.
+- **Dimension: 512.** The draft test saturated at 100%, so it couldn't separate 256/512/768. 512 is the safe middle: truncating to 256 later is free (Matryoshka); growing means re-embedding, which costs about 20 neurons per tenant. The next eval (real pages, pooled scope) confirms or revises this.
+- **Retrieval design changed:** equal-weight hybrid fusion *lowered* recall (100% → 83%), because lexical lists can't cross languages and outvote the dense ranking. Production retrieval is **dense-led**: dense ranking at weight 1, FTS + trigram as a 0.3-weight boost (for names, SKUs, prices). The Banglish→Bangla variant stays for the lexical boost (it lifted lexical Banglish recall from 47% to 83%).
+- Task prompts (`task: search result | query:`) made no measurable difference; they're kept as the model card recommends.
+- **Harness tightened** for the next run: decisions use a *pooled* scope (every query searches all chunks) and an MRR@10 tie-break.
+
 ## D4 — Beta registration: invite-only
 
 ### Mechanism

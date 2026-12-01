@@ -47,7 +47,7 @@ export interface AIProvider {
 
 **"Candidate" is deliberate.** Cheap small models may answer badly or call tools unreliably. Phase 3 includes an **evaluation harness** (fixed Q&A sets per test tenant, scoring groundedness, "I don't know" correctness, tool-call validity and latency) before the defaults are locked. The harness has **English, Bangla and Banglish slices** (correctness, grounding, replying in the right language/script). If the economy model fails Bangla, the router selects models **per detected language**.
 
-**Embeddings are chosen earlier, in Phase 2**, by the English/Bangla/Banglish retrieval evaluation in `phase2-decisions.md` D3, before the vector column dimension is fixed. Throughout this doc, "512-d" is a placeholder until that eval decides. `embedding_model` is stored per chunk so a later model switch can re-embed in the background.
+**Embeddings are chosen earlier, in Phase 2**, by the English/Bangla/Banglish retrieval evaluation in `phase2-decisions.md` D3, before the vector column dimension is fixed. **Decided 29 Nov 2026: `@cf/google/embeddinggemma-2` at 512 dims** (`phase2-decisions.md` D3 outcome). `embedding_model` is stored per chunk so a later model switch can re-embed in the background.
 
 **Languages (beta): English, Bangla, Banglish.** Detection, reply-language policy, mixed-language handling and multilingual retrieval (dense per query variant + FTS + `pg_trgm`, fused with RRF) are specified in `phase2-decisions.md` D3.
 
@@ -72,8 +72,8 @@ Refresh: a manual "Refresh" button, plus an optional weekly cron per source (bet
 question ─▶ (optional) rewrite with last 2 turns into a standalone query   [skip on economy profile]
          ─▶ embed (512-d)                         ~0.005 neurons
          ─▶ match_chunks(bot_id, emb, query_text, k=6)
-              = hybrid: top 20 by cosine (HNSW) ∪ top 20 by ts_rank (FTS 'simple')
-                fused with Reciprocal Rank Fusion, return top 6 + scores
+              = dense-led hybrid (eval 2026-11-29): top 20 by cosine (HNSW) at weight 1,
+                top 20 by FTS 'simple' + trigram at weight 0.3, fused with weighted RRF → top 6 + scores
          ─▶ grounding gate: if best fused score < bot threshold → "not in knowledge" path
          ─▶ prompt assembly ─▶ model ─▶ stream ─▶ citations
 ```
