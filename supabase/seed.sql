@@ -23,8 +23,9 @@ insert into public.platform_settings (key, value) values
        "economy": "@cf/ibm-granite/granite-4.0-h-micro",
        "balanced": "@cf/zai-org/glm-4.7-flash",
        "tools": "@cf/zai-org/glm-4.7-flash",
-       "embedding": null
+       "embedding": "@cf/google/embeddinggemma-2"
      },
-     "models_status": "candidates — locked after evaluation"
+     "embedding_dims": 512,
+     "models_status": "embedding locked 2026-11-29 (docs/eval/embeddings-2026-11-29.md); chat models are candidates until the Phase 3 eval"
    }'::jsonb)
 on conflict (key) do nothing;

@@ -72,3 +72,13 @@ export function rrf(rankings: string[][], k = 60): string[] {
   for (const r of rankings) r.forEach((id, i) => score.set(id, (score.get(id) ?? 0) + 1 / (k + i + 1)));
   return [...score.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
 }
+
+/** Weighted RRF: lists with lower weight act as a boost rather than an equal vote. */
+export function rrfWeighted(rankings: string[][], weights: number[], k = 60): string[] {
+  const score = new Map<string, number>();
+  rankings.forEach((r, li) => {
+    const w = weights[li] ?? 1;
+    r.forEach((id, i) => score.set(id, (score.get(id) ?? 0) + w / (k + i + 1)));
+  });
+  return [...score.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+}

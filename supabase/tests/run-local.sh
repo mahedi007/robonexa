@@ -29,13 +29,20 @@ fi
 psql "${PSQL_OPTS[@]}" -c "drop database if exists $DB" -c "create database $DB" >/dev/null
 export PGDATABASE=$DB
 psql "${PSQL_OPTS[@]}" -f "$HERE/00_supabase_stubs.sql" >/dev/null 2>&1
+HAS_VECTOR=$(psql "${PSQL_OPTS[@]}" -At -c "select count(*) from pg_available_extensions where name = 'vector'")
 for f in "$ROOT"/supabase/migrations/*.sql; do
+  if [[ "$f" == *_embeddings.sql && "$HAS_VECTOR" == "0" ]]; then
+    echo "skip     $(basename "$f")  (pgvector not installed locally; CI runs it)"; continue
+  fi
   echo "migrate  $(basename "$f")"
   psql "${PSQL_OPTS[@]}" -f "$f" >/dev/null
 done
 psql "${PSQL_OPTS[@]}" -f "$ROOT/supabase/seed.sql" >/dev/null
 echo "seed     ok"
 for f in "$HERE"/[1-9]*.sql; do
+  if [[ "$(basename "$f")" == 4*_vectors.sql && "$HAS_VECTOR" == "0" ]]; then
+    echo "skip     $(basename "$f")  (needs pgvector)"; continue
+  fi
   echo "test     $(basename "$f")"
   psql "${PSQL_OPTS[@]}" -f "$f" 2>&1 | sed -n 's/.*NOTICE:  \(ok - .*\)/  \1/p; /passed$/p; /ERROR/p'
 done
