@@ -38,9 +38,10 @@ async function token(sub: string, opts: { iss?: string; aud?: string; exp?: stri
 }
 
 function fakes() {
-  const calls: Record<string, unknown[]> = { accessRequests: [], resets: [], invites: [] };
+  const calls: Record<string, unknown[]> = { accessRequests: [], resets: [], invites: [], settings: [] };
   const platform: Partial<PlatformRepo> = {
-    getSettings: async () => ({ branding: { name: 'Nexa Beta' }, registration: { mode: 'invite_only' }, languages: { supported: ['en', 'bn', 'bn-Latn'] } }),
+    getSettings: async () => ({ branding: { name: 'Nexa Beta' }, registration: { mode: 'invite_only', default_plan: 'beta' }, languages: { supported: ['en', 'bn', 'bn-Latn'] } }),
+    updateSetting: async (key, value, adminId) => { calls.settings!.push({ key, value, adminId }); },
     isPlatformAdmin: async (id) => id === ADMIN,
     insertAccessRequest: async (i) => { calls.accessRequests!.push(i); return { id: 'r1', duplicate: false }; },
     requestPasswordReset: async (e) => { calls.resets!.push(e); },
@@ -205,5 +206,27 @@ describe('admin', () => {
     expect(r.status).toBe(200);
     const body = (await r.json()) as { delivery: { link: string } };
     expect(body.delivery.link).toContain('type=recovery');
+  });
+});
+
+describe('admin settings', () => {
+  it('rejects unknown keys and invalid values', async () => {
+    const { req } = setup();
+    const auth = await token(ADMIN);
+    expect((await req('/v1/admin/settings/ai', { method: 'PATCH', auth, body: JSON.stringify({ kill_switch: true }) })).status).toBe(404);
+    expect((await req('/v1/admin/settings/branding', { method: 'PATCH', auth, body: JSON.stringify({ name: 'X', shortName: 'X', accentColor: 'blue' }) })).status).toBe(422);
+    expect((await req('/v1/admin/settings/registration', { method: 'PATCH', auth, body: JSON.stringify({ mode: 'open', team_invites_require_admin_approval: true, extra: 1 }) })).status).toBe(422);
+  });
+  it('merges registration changes and keeps other keys', async () => {
+    const { req, calls } = setup();
+    const r = await req('/v1/admin/settings/registration', { method: 'PATCH', auth: await token(ADMIN),
+      body: JSON.stringify({ mode: 'waitlist', team_invites_require_admin_approval: false }) });
+    expect(r.status).toBe(200);
+    expect(calls.settings![0]).toEqual({ key: 'registration', adminId: ADMIN,
+      value: { mode: 'waitlist', default_plan: 'beta', team_invites_require_admin_approval: false } });
+  });
+  it('is admin-only', async () => {
+    const { req } = setup();
+    expect((await req('/v1/admin/settings', { auth: await token(USER) })).status).toBe(403);
   });
 });
