@@ -113,3 +113,14 @@ If any step fails, send a screenshot of the screen (and, for GitHub steps, the r
 - **Re-deploying:** dashboard changes deploy automatically when you push to `main` (Pages watches the repo). API changes need **deploy-api** to be run again; database changes need **db-migrate**.
 - **Free-plan behaviour:** Supabase pauses a project after a week with no activity. Signing in once a week, or the keep-alive job added in a later phase, prevents it.
 - **Second Supabase project for testing (optional, later):** repeat Part A as `robonexa-dev` when you want a safe place to try changes.
+
+## Applying updates (one zip, no re-uploading files)
+After the one-time setup (`.github/workflows/apply-update.yml` and `scripts/apply-update.sh` in the repo):
+1. Go to the `updates/` folder of the repo, then **Add file → Upload files**. Drop in the update zip, for example `robonexa-3b.zip`, and commit to `main`.
+   In vscode.dev you can drag the zip into `updates/` and commit from Source Control.
+2. Open **Actions → apply-update**. The run goes **apply → ci → db-migrate → deploy-api**, and each step only starts if the one before it passed.
+3. The dashboard rebuilds on Cloudflare Pages automatically.
+
+If a step fails, nothing after it runs. Send a screenshot of the failed step; the fix arrives as another small zip.
+Workflow files (`.github/`) can't be changed this way, because the GitHub Actions token isn't allowed to change them. Those few files are uploaded by hand, and I'll say so when it's needed.
+

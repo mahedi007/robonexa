@@ -1,9 +1,6 @@
-import { BarChart3, BookOpen, Bot, CreditCard, Gauge, Inbox, Plug, Users } from 'lucide-react';
+import { BarChart3, BookOpen, CreditCard, Gauge, Inbox, Plug, Users } from 'lucide-react';
 import { ComingSoonPage } from './coming-soon';
 
-export const ChatbotsPage = () => <ComingSoonPage icon={Bot} title="My Chatbots" phase="Phase 3"
-  description="Create and configure the assistants on your websites."
-  details="Create a chatbot, set its purpose, tone and languages (English, Bangla, Banglish), customise its look and copy the install snippet." />;
 export const KnowledgePage = () => <ComingSoonPage icon={BookOpen} title="Knowledge Base" phase="Phase 3"
   description="What your assistant knows about your business."
   details="Crawl your website or sitemap, upload PDF, DOCX and TXT files, and add FAQs. You'll see indexed page counts and can refresh or remove any source." />;

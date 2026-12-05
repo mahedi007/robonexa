@@ -16,7 +16,9 @@ import { RequestAccessPage } from '@/pages/auth/request-access';
 import { InviteRequiredPage } from '@/pages/auth/invite-required';
 import { OverviewPage } from '@/pages/app/overview';
 import { SettingsPage } from '@/pages/app/settings';
-import { AnalyticsPage, BillingPage, ChatbotsPage, ConversationsPage, IntegrationsPage, KnowledgePage, LeadsPage, UsagePage } from '@/pages/app/sections';
+import { AnalyticsPage, BillingPage, ConversationsPage, IntegrationsPage, KnowledgePage, LeadsPage, UsagePage } from '@/pages/app/sections';
+import { ChatbotsListPage } from '@/pages/app/chatbots/list';
+import { ChatbotDetailPage } from '@/pages/app/chatbots/detail';
 const InvitationsPage = lazy(() => import('@/pages/admin/invitations').then((m) => ({ default: m.InvitationsPage })));
 const AccessRequestsPage = lazy(() => import('@/pages/admin/access-requests').then((m) => ({ default: m.AccessRequestsPage })));
 const TeamApprovalsPage = lazy(() => import('@/pages/admin/team-approvals').then((m) => ({ default: m.TeamApprovalsPage })));
@@ -43,7 +45,8 @@ export const routes = [
     element: <RequireSession><RequireWorkspace><AppShell area="app" /></RequireWorkspace></RequireSession>,
     children: [
       { index: true, element: <OverviewPage /> },
-      { path: 'chatbots', element: <ChatbotsPage /> },
+      { path: 'chatbots', element: <ChatbotsListPage /> },
+      { path: 'chatbots/:id', element: <ChatbotDetailPage /> },
       { path: 'knowledge', element: <KnowledgePage /> },
       { path: 'integrations', element: <IntegrationsPage /> },
       { path: 'conversations', element: <ConversationsPage /> },

@@ -1,8 +1,19 @@
 # PROJECT_STATUS
 
-_Last updated: 2 Dec 2026. Phase 2 code complete; waiting for the first deployment (docs/deployment.md)._
+_Last updated: 5 Dec 2026. Phase 2 deployed and tested by the owner. Phase 3 in progress (3a done)._
 
-## Current phase: Phase 2 — Foundation
+## Current phase: Phase 3 — Core chatbot
+| Step | Status | Notes |
+|---|---|---|
+| 3a Chatbot management | ✅ Built, not yet seen in a browser (ships as `robonexa-3a.zip`) | List/create; tabs for General (basics, active/test mode, duplicate, delete), Behaviour (languages EN/BN/Banglish, reply-language policy, tone, welcome, fallback, custom instructions with override warnings), Appearance (colours with WCAG contrast fix, layout, suggested questions, live preview), Lead capture (consent always required), Install (allowed websites + snippet + per-platform steps). DB: default rows trigger, `duplicate_chatbot` RPC, 9 SQL checks |
+| 3b Knowledge base | ⏳ Next | Website/sitemap crawl (Queues), PDF/DOCX/TXT uploads, FAQs, ingest Worker |
+| 3c AI engine | ⏳ | Retrieval, prompting, per-language model routing, quotas, no-AI mode, chat eval |
+| 3d Widget | ⏳ | Shadow DOM widget, widget API, lead form |
+| 3e Testing & release | ⏳ | |
+
+**How updates ship (from 5 Dec 2026):** each update is a single zip dropped into `updates/`. The `apply-update` workflow unpacks it, then runs ci → db-migrate → deploy-api in order, each gated on the previous step. This needs a one-time manual upload of the workflow files and `scripts/apply-update.sh`. The unpack script is tested locally against: wrapper folders, a bare `apps/`-only zip, path traversal, symlinks, `.github` content, unsafe `DELETE.txt` entries, and keeping the folder alive. actionlint passes on all workflows.
+
+## Phase 2 — Foundation: ✅ complete (deployed 5 Dec 2026)
 | Step | Status | Notes |
 |---|---|---|
 | 2a Repo & tooling, BrandConfig | ✅ Done | pnpm monorepo, strict TS, Vitest, CI workflow, brand-name lint, secret/personal-data scan |
@@ -15,7 +26,7 @@ _Last updated: 2 Dec 2026. Phase 2 code complete; waiting for the first deployme
 ## Test results (this session, local)
 | Suite | Result |
 |---|---|
-| `pnpm test` | 88 passed (4 shared, 49 language, 22 API, 8 dashboard, 5 eval) |
+| `pnpm test` | 102 passed (4 shared, 49 language, 22 API, 22 dashboard, 5 eval) |
 | `pnpm typecheck` | all packages pass |
 | `pnpm lint` (brand + secrets) | pass |
 | `pnpm db:test` | 7 migrations + seed apply cleanly; 41 assertions + 32 must-fail checks pass; 25 concurrent quota requests at cap 5 → exactly 5 granted |
@@ -63,7 +74,7 @@ D1 name RoboNexa (provisional, configurable) · D2 personal Gmail = admin only; 
 - The draft eval dataset is synthetic; results must be re-run with real content.
 
 ## Next steps
-0. **Owner: deploy following `docs/deployment.md`**, then run the Part F end-to-end test
+0. ~~Owner: deploy following `docs/deployment.md`~~ ✅ done 5 Dec 2026
 1. ~~2e: dashboard shell~~ done (Vite + React + Tailwind + shadcn): login, accept-invite, forgot/reset password, request access, invite-required, app shell + empty states, super-admin Invitations / Access requests / Password resets / Team approvals / Branding / Registration mode
 2. Re-run the eval with real pages + Banglish questions (pooled scope) to confirm 512
 3. First deploy to `robonexa-dev` + `wrangler dev` smoke test; write `docs/deployment.md`
@@ -75,5 +86,5 @@ D1 name RoboNexa (provisional, configurable) · D2 personal Gmail = admin only; 
 | 2026-11-29 | Supabase invites/admin links work with sign-ups disabled | Confirmed (docs + GoTrue behavior) |
 | 2026-11-29 | Migrations, RLS, invite-only, quotas, concurrency | Pass on local Postgres 16 (Supabase stubs) |
 | 2026-11-29 | API auth (ES256 JWKS), CORS, rate limits, admin gating | Pass (unit tests, fake data stores) |
-| — | Migrations on real Supabase | Not yet |
+| 2026-12-05 | Migrations on real Supabase, API Worker, Pages dashboard, invite flow | Deployed and tested by the owner (Parts A–F) |
 | 2026-11-29 | Live embedding eval (Workers AI, via GitHub Actions) | embeddinggemma-2 100% all slices; bge-m3 93% Banglish |
