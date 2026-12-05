@@ -1,14 +1,18 @@
 name: deploy-api
-# Run manually: Actions → deploy-api → Run workflow. Deploys workers/api to Cloudflare Workers (free plan).
+# Runs automatically after apply-update, or manually: Actions → deploy-api → Run workflow. Deploys workers/api to Cloudflare Workers (free plan).
 # Secrets: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" template), CF_ACCOUNT_ID, SUPABASE_URL,
 #          SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, DASHBOARD_URL, PLATFORM_OWNER_EMAIL
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref: { type: string, required: false, default: "" }
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.ref }}" }
       - name: Check secrets are set
         env:
           A: ${{ secrets.CLOUDFLARE_API_TOKEN }}

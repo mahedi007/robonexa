@@ -1,14 +1,18 @@
 name: db-migrate
-# Run manually: Actions → db-migrate → Run workflow.
+# Runs automatically after apply-update, or manually: Actions → db-migrate → Run workflow.
 # Needs secret SUPABASE_DB_URL (Supabase → Connect → "Session pooler" string; GitHub runners are IPv4-only).
 # Optional secret PLATFORM_OWNER_EMAIL makes that user a platform admin (create the user in Supabase Auth first).
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref: { type: string, required: false, default: "" }
 jobs:
   migrate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.ref }}" }
       - name: Check secrets are set
         env: { SUPABASE_DB_URL: "${{ secrets.SUPABASE_DB_URL }}" }
         run: |

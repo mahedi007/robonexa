@@ -1,0 +1,55 @@
+name: apply-update
+# Drop a zip into the updates/ folder and commit it. This workflow then:
+#   1. unpacks it over the repo and removes the zip   (scripts/apply-update.sh)
+#   2. runs ci on the result
+#   3. runs db-migrate     (safe to re-run: already-applied migrations are skipped)
+#   4. runs deploy-api     (redeploys the Worker)
+# Each step only starts if the previous one passed. Cloudflare Pages rebuilds the dashboard by itself.
+on:
+  push:
+    branches: [main]
+    paths: ["updates/*.zip"]
+  workflow_dispatch:
+concurrency: { group: apply-update, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    outputs:
+      applied: ${{ steps.apply.outputs.applied }}
+      sha: ${{ steps.push.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: apply
+        name: Unpack update zip(s)
+        run: bash scripts/apply-update.sh
+      - id: push
+        name: Commit and push
+        if: steps.apply.outputs.applied == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -F "$RUNNER_TEMP/commit-msg.txt"
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "### Applied $(git log -1 --format=%s)" >> "$GITHUB_STEP_SUMMARY"
+  ci:
+    needs: apply
+    if: needs.apply.outputs.applied == 'true'
+    uses: ./.github/workflows/ci.yml
+    with: { ref: "${{ needs.apply.outputs.sha }}" }
+    permissions: { contents: read }
+    secrets: inherit
+  db-migrate:
+    needs: [apply, ci]
+    uses: ./.github/workflows/db-migrate.yml
+    with: { ref: "${{ needs.apply.outputs.sha }}" }
+    permissions: { contents: read }
+    secrets: inherit
+  deploy-api:
+    needs: [apply, db-migrate]
+    uses: ./.github/workflows/deploy-api.yml
+    with: { ref: "${{ needs.apply.outputs.sha }}" }
+    permissions: { contents: read }
+    secrets: inherit
