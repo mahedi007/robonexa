@@ -8,6 +8,9 @@ alter table kb add column bot uuid;
 update kb set bot = (select id from public.chatbots where org_id = kb.org and deleted_at is null order by created_at limit 1);
 grant select on kb to authenticated;
 
+-- Earlier test files (e.g. 40_vectors in CI) leave pending documents behind; park them so the queue holds only ours.
+update public.knowledge_documents set status = 'skipped' where status in ('pending', 'processing');
+
 -- ---------------------------------------------------------------- capacity & limits
 select tests.ok((select (public.knowledge_capacity(org) ->> 'pages_limit')::int = 20 and
                         (public.knowledge_capacity(org) ->> 'documents_limit')::int = 5 from kb), 'capacity reports beta limits');
@@ -52,10 +55,11 @@ select tests.ok((select chunk_count from public.knowledge_sources where id = (se
 select tests.ok(public.save_document_chunks((select id from pdfdoc), null, null, 'en', 'h2', null, '[]'::jsonb) = 0, 'empty content stores no chunks');
 select tests.ok((select status from public.knowledge_documents where id = (select id from pdfdoc)) = 'skipped', 'empty content marks the document skipped');
 
-select public.mark_document((select (d ->> 'id')::uuid from c1 where d ->> 'source_type' = 'website' limit 1), 'error', 'HTTP 404', 404::smallint);
+select public.mark_document((select (d ->> 'id')::uuid from (select d from c1 union all select d from c2) x where d ->> 'source_type' = 'website' limit 1), 'error', 'HTTP 404', 404::smallint);
 select tests.ok((select count(*) from public.knowledge_documents where source_id = (select id from ws) and status = 'error') = 1,
   'mark_document records failures');
-select tests.ok(public.requeue_source((select id from ws)) = 15, 'requeue_source re-queues the 15 pages that are not mid-processing');
+create temp table expect_requeue as select count(*) as n from public.knowledge_documents where source_id = (select id from ws) and status <> 'processing';
+select tests.ok(public.requeue_source((select id from ws)) = (select n from expect_requeue), 'requeue_source re-queues every page that is not mid-processing');
 select tests.ok(not exists (select 1 from public.knowledge_documents where source_id = (select id from ws) and status = 'error'),
   'failed pages get another chance after a refresh');
 select tests.ok((select count(*) from public.knowledge_documents where source_id = (select id from ws) and status = 'pending')
