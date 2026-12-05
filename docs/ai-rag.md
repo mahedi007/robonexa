@@ -66,6 +66,17 @@ export interface AIProvider {
 
 Refresh: a manual "Refresh" button, plus an optional weekly cron per source (beta: manual only, to save Queue ops).
 
+### As built in Phase 3 (differences from the design above)
+- **Queue:** a Cron Trigger (every minute) and a Postgres work queue (`claim_documents`, `claim_chunks_for_embedding` with leases and `skip locked`) instead of Cloudflare Queues. No setup needed, and the cron keeps Supabase awake.
+- **Files:** converted with `toMarkdown` during upload; only the Markdown is stored (`knowledge_documents.raw_markdown`). The original file isn't kept, so there's no Storage bucket.
+- **Clean-up:** regex passes (`workers/api/src/lib/ingest/html.ts`) instead of `HTMLRewriter`, so the code is unit-testable. The site-level boilerplate filter and canonical-URL de-duplication are **not built yet**.
+- **Store:** chunk replacement is one transaction, then a separate pass fills embeddings. After a *changed* page is refreshed, its new chunks can be found by keyword for about a minute before they're found by meaning.
+- **Retrieval:** exact cosine over the bot's chunks (no HNSW) + 0.3-weighted keyword list, k = 60 RRF, top 6. Chunks below 60% of the best similarity are left out of the prompt.
+- **Grounding gate:** best cosine similarity ≥ `chatbots.grounding_threshold` (default 0.25, provisional). Below it: canned "not in knowledge" reply in the visitor's language, plus the contact form. Greetings/thanks go to the model without context.
+- **Memory:** last 6 turns. Short follow-ups (≤ 5 words) are retrieved together with the previous question. The rolling conversation summary is **not built yet**.
+- **Models:** English → `@cf/ibm-granite/granite-4.0-h-micro`; Bangla, Banglish and mixed → `@cf/zai-org/glm-4.7-flash` with `chat_template_kwargs.enable_thinking = false`. Bots with the 'balanced' profile always use GLM. Routing lives in `platform_settings.ai.routing`.
+- **Cost:** neurons = $ per M tokens ÷ 0.011 (Workers AI price per 1,000 neurons). A turn reserves an upper-bound estimate and then settles with the model's reported `usage`.
+
 ## 4. Retrieval & answer generation
 
 ```

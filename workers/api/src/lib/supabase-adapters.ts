@@ -3,7 +3,11 @@ import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from 'jose';
 import { AppError } from '@robonexa/shared';
 import type { Env } from '../env';
 import { mapDbError } from './http';
-import type { AuthAdmin, Deps, LinkType, PlatformRepo, TokenVerifier, UserRepo } from './ports';
+import { MODELS, parseEmbeddings } from '@robonexa/ai-engine';
+import type {
+  AiPort, AiStatus, AllowedDomainRow, AuthAdmin, BotAccess, Capacity, ChatBeginResult, ChatFinishInput, ClaimedDocument, Deps,
+  IngestRepo, KnowledgeRepo, LinkType, MatchedChunk, PlatformRepo, TokenVerifier, UserRepo, WidgetBot, WidgetRepo,
+} from './ports';
 import { DurableObjectRateLimiter, MemoryRateLimiter } from './rate-limit';
 
 const noSession = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
@@ -140,6 +144,143 @@ export class SupabaseJwtVerifier implements TokenVerifier {
   }
 }
 
+// ---------------------------------------------------------------- Phase 3
+async function rpc<T>(db: SupabaseClient, fn: string, args: Record<string, unknown>): Promise<T> {
+  return must(await db.rpc(fn, args)) as T;
+}
+
+export class SupabaseIngestRepo implements IngestRepo {
+  constructor(private db: SupabaseClient) {}
+  aiStatus() { return rpc<AiStatus>(this.db, 'ai_status', {}).then((s) => s ?? { enabled: false, settings: {} }); }
+  claimDocuments(limit: number) { return rpc<ClaimedDocument[]>(this.db, 'claim_documents', { p_limit: limit }); }
+  saveChunks(docId: string, d: Parameters<IngestRepo['saveChunks']>[1]) {
+    return rpc<number>(this.db, 'save_document_chunks', {
+      p_doc: docId, p_title: d.title, p_url: d.url, p_lang: d.lang, p_hash: d.hash, p_http: d.http, p_chunks: d.chunks,
+    });
+  }
+  async markDocument(docId: string, status: string, error: string | null, http: number | null) {
+    await rpc(this.db, 'mark_document', { p_doc: docId, p_status: status, p_error: error, p_http: http });
+  }
+  addWebDocuments(sourceId: string, urls: string[], depth: number) {
+    return rpc<number>(this.db, 'add_web_documents', { p_source: sourceId, p_urls: urls, p_depth: depth });
+  }
+  async domainsForBot(botId: string) {
+    return must(await this.db.from('chatbot_domains').select('id, hostname, allow_subdomains, first_seen_at').eq('bot_id', botId)) as AllowedDomainRow[];
+  }
+  claimChunks(limit: number) { return rpc<{ id: number; content: string; heading_path: string; title: string }[]>(this.db, 'claim_chunks_for_embedding', { p_limit: limit }); }
+  saveEmbeddings(items: { id: number; embedding: string }[], model: string) { return rpc<number>(this.db, 'set_chunk_embeddings', { p_items: items, p_model: model }); }
+  async recordNeurons(n: number) { if (n > 0) await rpc(this.db, 'record_neurons', { p_neurons: n }); }
+}
+
+export class SupabaseKnowledgeRepo implements KnowledgeRepo {
+  constructor(private db: SupabaseClient) {}
+  botAccess(botId: string, userId: string) { return rpc<BotAccess | null>(this.db, 'bot_access', { p_bot: botId, p_user: userId }); }
+  capacity(orgId: string) { return rpc<Capacity>(this.db, 'knowledge_capacity', { p_org: orgId }); }
+  async listSources(botId: string) {
+    return must(await this.db.from('knowledge_sources')
+      .select('id, type, title, url, status, error, page_count, chunk_count, bytes, last_synced_at, created_at, settings')
+      .eq('bot_id', botId).order('created_at', { ascending: true })) as unknown[];
+  }
+  async listDocuments(botId: string, sourceId: string) {
+    return must(await this.db.from('knowledge_documents')
+      .select('id, title, source_url, status, error, http_status, token_count, depth, fetched_at, lang')
+      .eq('bot_id', botId).eq('source_id', sourceId).order('depth').order('created_at').limit(500)) as unknown[];
+  }
+  async listFaqs(botId: string) {
+    return must(await this.db.from('faq_entries').select('id, question, answer, position, updated_at')
+      .eq('bot_id', botId).order('position')) as unknown[];
+  }
+  createWebSource(botId: string, type: 'website' | 'url', url: string, title: string, settings: Record<string, unknown>, userId: string) {
+    return rpc<string>(this.db, 'create_web_source', { p_bot: botId, p_type: type, p_url: url, p_title: title, p_settings: settings, p_user: userId });
+  }
+  addDocumentSource(botId: string, type: string, title: string, markdown: string, bytes: number, userId: string) {
+    return rpc<string>(this.db, 'add_document_source', { p_bot: botId, p_type: type, p_title: title, p_markdown: markdown, p_bytes: bytes, p_user: userId });
+  }
+  saveFaq(botId: string, id: string | null, question: string, answer: string) {
+    return rpc<string>(this.db, 'save_faq', { p_bot: botId, p_id: id, p_question: question, p_answer: answer });
+  }
+  deleteFaq(botId: string, id: string) { return rpc<boolean>(this.db, 'delete_faq', { p_bot: botId, p_id: id }); }
+  async source(botId: string, sourceId: string) {
+    return must(await this.db.from('knowledge_sources').select('id, type, url, settings').eq('id', sourceId).eq('bot_id', botId).maybeSingle()) as
+      { id: string; type: string; url: string | null; settings: Record<string, unknown> } | null;
+  }
+  async requeueSource(botId: string, sourceId: string) {
+    if (!(await this.source(botId, sourceId))) return null;
+    return rpc<number>(this.db, 'requeue_source', { p_source: sourceId });
+  }
+  async deleteSource(botId: string, sourceId: string) {
+    const rows = must(await this.db.from('knowledge_sources').delete().eq('id', sourceId).eq('bot_id', botId).select('id')) as unknown[];
+    return rows.length === 1;
+  }
+}
+
+export class SupabaseWidgetRepo implements WidgetRepo {
+  private static aiCache: { at: number; value: AiStatus } | null = null;
+  constructor(private db: SupabaseClient) {}
+  bot(publicId: string) { return rpc<WidgetBot | null>(this.db, 'widget_bot', { p_public_id: publicId }); }
+  async markDomainSeen(domainId: string) {
+    must(await this.db.from('chatbot_domains').update({ first_seen_at: new Date().toISOString() }).eq('id', domainId).is('first_seen_at', null));
+  }
+  async aiStatus() {
+    // Cached per isolate for 15 s: the kill switch takes effect within seconds without a DB call per message.
+    const c = SupabaseWidgetRepo.aiCache;
+    if (c && Date.now() - c.at < 15_000) return c.value;
+    const value = (await rpc<AiStatus | null>(this.db, 'ai_status', {})) ?? { enabled: false, settings: {} };
+    SupabaseWidgetRepo.aiCache = { at: Date.now(), value };
+    return value;
+  }
+  chatBegin(i: Parameters<WidgetRepo['chatBegin']>[0]) {
+    return rpc<ChatBeginResult>(this.db, 'chat_begin', {
+      p_bot: i.botId, p_visitor_hash: i.visitorHash, p_conversation: i.conversationId, p_message: i.message, p_lang: i.lang, p_page_url: i.pageUrl,
+    });
+  }
+  reserve(orgId: string, conversationId: string, isNew: boolean, est: number) {
+    return rpc<{ ok: boolean; reason?: string; day?: string }>(this.db, 'reserve_ai_turn', {
+      p_org: orgId, p_conversation: conversationId, p_is_new_conversation: isNew, p_est_neurons: est,
+    });
+  }
+  match(botId: string, embedding: string, query: string, variant: string | null, k: number) {
+    return rpc<{ top_similarity: number; chunks: MatchedChunk[] }>(this.db, 'match_chunks', {
+      p_bot: botId, p_embedding: embedding, p_query: query, p_variant: variant, p_k: k,
+    });
+  }
+  async chatFinish(i: ChatFinishInput) {
+    await rpc(this.db, 'chat_finish', {
+      p_conversation: i.conversationId, p_kind: i.kind, p_content: i.content, p_lang: i.lang, p_citations: i.citations,
+      p_model: i.model, p_prompt_tokens: i.promptTokens, p_completion_tokens: i.completionTokens, p_neurons: i.neurons,
+      p_latency_ms: i.latencyMs, p_top_score: i.topScore, p_reserved_day: i.reservedDay, p_reserved: i.reserved,
+    });
+  }
+  createLead(i: Parameters<WidgetRepo['createLead']>[0]) {
+    return rpc<string>(this.db, 'create_lead', {
+      p_bot: i.botId, p_visitor_hash: i.visitorHash, p_conversation: i.conversationId, p_name: i.name, p_email: i.email,
+      p_phone: i.phone, p_company: i.company, p_requirements: i.requirements, p_consent: i.consent,
+    });
+  }
+}
+
+type AiRunner = { run(model: string, inputs: unknown): Promise<unknown> };
+
+/** Workers AI binding adapter. Model IDs and input shapes: see packages/ai-engine/src/rag/models.ts. */
+export class WorkersAi implements AiPort {
+  constructor(private ai: Ai | undefined) {}
+  private get binding(): Ai {
+    if (!this.ai) throw new AppError('internal', 'Workers AI binding is not configured');
+    return this.ai;
+  }
+  async embed(texts: string[]) {
+    const out = parseEmbeddings(await (this.binding as unknown as AiRunner).run(MODELS.embedding, { input: texts }));
+    if (!out || out.length !== texts.length) throw new Error('Unexpected embedding response');
+    return out;
+  }
+  chat(model: string, body: Record<string, unknown>) { return (this.binding as unknown as AiRunner).run(model, body); }
+  async toMarkdown(name: string, blob: Blob) {
+    const r = await this.binding.toMarkdown({ name, blob });
+    if (r.format === 'error') return { ok: false as const, error: (r as { error?: string }).error ?? 'conversion failed' };
+    return { ok: true as const, markdown: (r as { data?: string }).data ?? '' };
+  }
+}
+
 const verifierCache = new Map<string, SupabaseJwtVerifier>();
 
 export function productionDeps(env: Env): Deps {
@@ -154,5 +295,20 @@ export function productionDeps(env: Env): Deps {
     authAdmin: new SupabaseAuthAdmin(service),
     tokens: verifier,
     limiter: env.RATE_LIMITER ? new DurableObjectRateLimiter(env.RATE_LIMITER) : new MemoryRateLimiter(),
+    knowledge: new SupabaseKnowledgeRepo(service),
+    widget: new SupabaseWidgetRepo(service),
+    ingest: new SupabaseIngestRepo(service),
+    ai: new WorkersAi(env.AI),
+    fetcher: (input, init) => fetch(input, init),
+    blockedHosts: blockedHosts(env),
   };
+}
+
+/** The crawler never fetches our own database or API hosts. */
+export function blockedHosts(env: Env): string[] {
+  const hosts: string[] = [];
+  for (const u of [env.SUPABASE_URL, env.DASHBOARD_URL]) {
+    try { hosts.push(new URL(u).hostname); } catch { /* not configured */ }
+  }
+  return hosts;
 }

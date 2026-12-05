@@ -115,6 +115,9 @@ importers:
 
   workers/api:
     dependencies:
+      '@robonexa/ai-engine':
+        specifier: workspace:*
+        version: link:../../packages/ai-engine
       '@robonexa/shared':
         specifier: workspace:*
         version: link:../../packages/shared

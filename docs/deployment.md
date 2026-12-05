@@ -124,3 +124,8 @@ After the one-time setup (`.github/workflows/apply-update.yml` and `scripts/appl
 If a step fails, nothing after it runs. Send a screenshot of the failed step; the fix arrives as another small zip.
 Workflow files (`.github/`) can't be changed this way, because the GitHub Actions token isn't allowed to change them. Those few files are uploaded by hand, and I'll say so when it's needed.
 
+## Phase 3 notes (knowledge, AI answers, chat widget)
+- **No new Cloudflare or Supabase setup.** The Worker now has a Workers AI binding and a cron that runs every minute; both deploy with **deploy-api**. The widget is built into the dashboard (`/widget.js`).
+- **If deploy-api fails with an authentication or permission error that mentions AI:** edit the `CLOUDFLARE_API_TOKEN` token in Cloudflare (My Profile → API Tokens), add **Account → Workers AI → Read**, save, and re-run deploy-api. The docs don't say whether this is needed, so it's listed here just in case.
+- **Before adding a website to the knowledge base**, list it under Chatbot → Install → Allowed websites. The crawler only reads sites listed there.
+- **The chat only loads** on allowed websites, in the dashboard's Test chat tab, and on `localhost` while the bot is in test mode.

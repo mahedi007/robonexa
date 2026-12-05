@@ -6,6 +6,8 @@ import { dashboardCors, requestId, securityHeaders } from './middleware/core';
 import { publicRoutes } from './routes/public';
 import { meRoutes } from './routes/me';
 import { adminRoutes } from './routes/admin';
+import { knowledgeRoutes } from './routes/knowledge';
+import { widgetRoutes } from './routes/widget';
 
 export type AppEnv = {
   Bindings: Env;
@@ -29,6 +31,8 @@ export function createApp(makeDeps: (env: Env) => Deps) {
   v1.route('/public', publicRoutes);
   v1.route('/', meRoutes);
   v1.route('/admin', adminRoutes);
+  v1.route('/bots', knowledgeRoutes);
+  v1.route('/widget', widgetRoutes);
   app.route('/v1', v1);
   return app;
 }

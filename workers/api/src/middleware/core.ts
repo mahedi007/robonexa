@@ -17,6 +17,8 @@ export const securityHeaders: MiddlewareHandler<AppEnv> = async (c, next) => {
 
 /** CORS for dashboard/admin/public routes: only the configured dashboard origins. */
 export const dashboardCors: MiddlewareHandler<AppEnv> = async (c, next) => {
+  // The public widget API runs on customers' websites and does its own per-bot origin check.
+  if (c.req.path.startsWith('/v1/widget/')) return next();
   const origin = c.req.header('origin');
   const allowed = c.env.DASHBOARD_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean);
   const ok = origin !== undefined && allowed.includes(origin);

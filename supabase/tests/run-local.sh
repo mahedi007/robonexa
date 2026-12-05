@@ -54,6 +54,9 @@ update public.org_limit_overrides set limit_value = 5 where metric = 'ai_replies
 insert into public.org_limit_overrides (org_id, metric, limit_value)
   select id, 'ai_replies_day', 5 from public.organizations where name = 'Bob Tutors'
   on conflict (org_id, metric) do update set limit_value = 5;
+-- start from an unused day counter (earlier test files spend some of Bob's replies)
+delete from public.usage_counters where metric = 'ai_replies_day'
+  and org_id = (select id from public.organizations where name = 'Bob Tutors');
 SQL
 ORG_B=$(psql "${PSQL_OPTS[@]}" -At -c "select id from public.organizations where name = 'Bob Tutors'")
 TMP=$(mktemp -d)

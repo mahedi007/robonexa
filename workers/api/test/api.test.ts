@@ -61,6 +61,12 @@ function fakes() {
     authAdmin: { generateLink: async (type, email, redirectTo) => `${SUPABASE_URL}/auth/v1/verify?type=${type}&redirect_to=${encodeURIComponent(redirectTo)}&e=${email}` },
     tokens: verifier,
     limiter: new MemoryRateLimiter(),
+    knowledge: {} as Deps['knowledge'],
+    widget: {} as Deps['widget'],
+    ingest: {} as Deps['ingest'],
+    ai: {} as Deps['ai'],
+    fetcher: async () => new Response('not used', { status: 500 }),
+    blockedHosts: [],
   };
   return { deps, calls, platform };
 }

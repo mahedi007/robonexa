@@ -6,9 +6,9 @@ import { Card, CardHeader, PageHeader } from '@/components/ui';
 
 const STEPS: { icon: typeof Bot; title: string; text: string; to?: string; phase?: string }[] = [
   { icon: Bot, title: 'Create your chatbot', text: 'Name it, describe your business and choose its tone and languages.', to: '/app/chatbots' },
-  { icon: BookOpen, title: 'Add knowledge', text: 'Connect your website, upload PDFs and add FAQs in English or Bangla.', phase: 'Phase 3b' },
+  { icon: BookOpen, title: 'Add knowledge', text: 'Add your website, upload PDFs and write FAQs in English, বাংলা or Banglish.', to: '/app/knowledge' },
   { icon: Palette, title: 'Customise the widget', text: 'Brand colours, position, welcome message and suggested questions.', to: '/app/chatbots' },
-  { icon: Code2, title: 'Install on your website', text: 'Copy one script tag. The chat window itself arrives in Phase 3d.', to: '/app/chatbots' },
+  { icon: Code2, title: 'Test, then install', text: 'Try it in the Test chat tab, then copy one script tag onto your website.', to: '/app/chatbots' },
 ];
 
 export function OverviewPage() {

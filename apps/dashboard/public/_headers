@@ -3,3 +3,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/widget.js
+  Cache-Control: public, max-age=300
+  Cross-Origin-Resource-Policy: cross-origin

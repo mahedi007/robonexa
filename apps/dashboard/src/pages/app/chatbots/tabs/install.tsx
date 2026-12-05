@@ -26,7 +26,7 @@ export function InstallTab({ bot, readOnly }: { bot: Chatbot; readOnly: boolean 
         <CardHeader title="Install snippet" description="Add this one line to every page where the chat should appear." actions={<CopyButton value={snippet} label="Copy snippet" />} />
         <div className="space-y-4 p-4">
           <pre className="overflow-x-auto rounded-md bg-zinc-950 px-4 py-3 font-mono text-[12px] leading-relaxed text-zinc-100"><code>{snippet}</code></pre>
-          <Alert>The chat window itself arrives in Phase 3d. You can install the snippet now: it won't change, and the chat will appear once the widget ships.</Alert>
+          <Alert>Paste this before the closing &lt;/body&gt; tag on every page where the chat should appear. Try it first in the Test chat tab. The chat only loads on the allowed websites above.</Alert>
           <div className="divide-y divide-zinc-100 rounded-md border border-zinc-200">
             {PLATFORMS.map((p) => (
               <details key={p.name} className="group px-3 py-2.5 text-sm">

@@ -9,6 +9,8 @@ export interface Env {
   EMAIL_DELIVERY_MODE: string;
   PLATFORM_OWNER_EMAIL?: string;
   RATE_LIMITER?: DurableObjectNamespace;
+  /** Workers AI binding ([ai] in wrangler.toml). */
+  AI?: Ai;
   [key: `APP_BRAND_${string}`]: string | undefined;
 }
 

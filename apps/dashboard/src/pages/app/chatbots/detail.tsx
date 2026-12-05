@@ -9,6 +9,7 @@ import { BehaviourTab } from './tabs/behaviour';
 import { AppearanceTab } from './tabs/appearance';
 import { LeadsTab } from './tabs/leads';
 import { InstallTab } from './tabs/install';
+import { TestChatTab } from './tabs/test-chat';
 
 const TABS = [
   { id: 'general', label: 'General' },
@@ -16,6 +17,7 @@ const TABS = [
   { id: 'appearance', label: 'Appearance' },
   { id: 'leads', label: 'Lead capture' },
   { id: 'install', label: 'Install' },
+  { id: 'test', label: 'Test chat' },
 ] as const;
 type TabId = (typeof TABS)[number]['id'];
 
@@ -54,6 +56,7 @@ export function ChatbotDetailPage() {
         {tab === 'appearance' && <AppearanceTab bot={b} readOnly={readOnly} />}
         {tab === 'leads' && <LeadsTab bot={b} readOnly={readOnly} />}
         {tab === 'install' && <InstallTab bot={b} readOnly={readOnly} />}
+        {tab === 'test' && <TestChatTab bot={b} />}
       </div>
     </>
   );
