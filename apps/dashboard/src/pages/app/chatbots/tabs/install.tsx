@@ -3,7 +3,7 @@ import { Globe, Trash2 } from 'lucide-react';
 import { Alert, Badge, Button, Card, CardHeader, CopyButton, EmptyState, Field, Input, Table, Td } from '@/components/ui';
 import { useAddDomain, useDomains, useRemoveDomain } from '@/features/chatbots/api';
 import type { Chatbot } from '@/features/chatbots/types';
-import { buildSnippet, normalizeHostname } from '@/features/chatbots/utils';
+import { buildSnippet, normalizeHostname, sameSite } from '@/features/chatbots/utils';
 
 const widgetBase = () => (import.meta.env.VITE_WIDGET_URL as string | undefined) || window.location.origin;
 
@@ -55,6 +55,8 @@ function DomainsCard({ bot, readOnly }: { bot: Chatbot; readOnly: boolean }) {
     const r = normalizeHostname(value);
     if ('error' in r) return setError(r.error);
     if (r.hostname === 'localhost' && !bot.test_mode) return setError('localhost is only allowed while the chatbot is in test mode.');
+    if (domains.data?.some((d) => sameSite(d.hostname, r.hostname)))
+      return setError(`${r.hostname} is already on the list (one entry covers both ${r.hostname} and www.${r.hostname}).`);
     setError(null);
     add.mutate({ hostname: r.hostname, allow_subdomains: subdomains }, { onSuccess: () => { setValue(''); setSubdomains(false); } });
   }
@@ -81,7 +83,7 @@ function DomainsCard({ bot, readOnly }: { bot: Chatbot; readOnly: boolean }) {
       {!readOnly && (
         <form onSubmit={submit} className="space-y-3 border-t border-zinc-100 p-4">
           <div className="flex flex-wrap items-end gap-2">
-            <div className="min-w-60 flex-1"><Field label="Add website" error={error ?? undefined}>
+            <div className="min-w-60 flex-1"><Field label="Add website" hint="One entry covers both yourshop.com and www.yourshop.com." error={error ?? undefined}>
               {(id, d) => <Input id={id} aria-describedby={d} aria-invalid={!!error} placeholder="yourshop.com" value={value} onChange={(e) => setValue(e.target.value)} />}
             </Field></div>
             <Button type="submit" loading={add.isPending}>Add</Button>

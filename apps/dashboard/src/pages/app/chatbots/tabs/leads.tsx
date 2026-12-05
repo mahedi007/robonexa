@@ -49,7 +49,14 @@ export function LeadsTab({ bot, readOnly }: { bot: Chatbot; readOnly: boolean })
             </div>
             {!valid && <p className="mt-1 text-xs text-red-600">Ask for at least an email or a phone number, or you can't reply.</p>}
           </fieldset>
-          <Field label="Consent text" hint="Shown next to a checkbox the visitor must tick. Saved with every lead.">
+          <div className="rounded-md border border-zinc-200 bg-zinc-50 p-3">
+            <label className="flex items-start gap-2 text-sm text-zinc-700">
+              <input type="checkbox" checked disabled aria-describedby="consent-locked" className="mt-0.5" />
+              <span><span className="font-medium">Consent checkbox: always required</span>
+                <span id="consent-locked" className="block text-xs text-zinc-500">Visitors must tick it before any details are saved. This can't be switched off; you can only change the wording below.</span></span>
+            </label>
+          </div>
+          <Field label="Consent text" hint="Shown next to that checkbox. Saved with every lead.">
             {(id, d) => <Textarea id={id} aria-describedby={d} required maxLength={500} value={f.consent_text} onChange={(e) => setF({ ...f, consent_text: e.target.value })} />}
           </Field>
           <Field label="Where leads go" hint="HubSpot and webhooks arrive in Phase 4.">{(id, d) => (

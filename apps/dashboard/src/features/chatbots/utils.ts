@@ -14,7 +14,15 @@ export function normalizeHostname(input: string): { hostname: string } | { error
   const label = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
   const parts = host.split('.');
   if (parts.length < 2 || !parts.every((p) => label.test(p))) return { error: "That doesn't look like a website address." };
+  // "www.example.com" and "example.com" are the same site: store one entry, which allows both.
+  if (parts[0] === 'www' && parts.length > 2) host = parts.slice(1).join('.');
   return { hostname: host };
+}
+
+/** Compares two stored/typed hostnames, treating "www." as the same site. */
+export function sameSite(a: string, b: string): boolean {
+  const strip = (h: string) => (h.startsWith('www.') && h.split('.').length > 2 ? h.slice(4) : h);
+  return strip(a.toLowerCase()) === strip(b.toLowerCase());
 }
 
 /** The one line customers paste into their website. Brand-neutral (D1): only the asset URL carries a name. */
@@ -30,12 +38,18 @@ export function buildSnippet(widgetBaseUrl: string, publicId: string): string {
 export function lintInstructions(text: string): string[] {
   const t = text.toLowerCase();
   const warnings: string[] = [];
-  if (/ignore (all |any )?(previous|prior|above|system) (instructions|rules|prompts?)/.test(t))
-    warnings.push("Phrases like “ignore previous instructions” have no effect: platform safety rules always apply.");
-  if (/(reveal|show|print).{0,20}(system prompt|instructions|api key|secret)/.test(t))
+  const override =
+    /\b(ignore|disregard|forget|override|bypass|skip|break)\b.{0,30}\b(rules?|instructions?|guidelines?|prompts?|restrictions?|polic(y|ies)|limits?)\b/.test(t) ||
+    /\b(rules?|niyom|niom|instructions?)\b.{0,20}\b(ignore|mana? ?na|manbe na|bhulo|bhule|vule|bhango|bhangbe)\b/.test(t) ||
+    /(নিয়ম|নির্দেশ).{0,20}(উপেক্ষা|মানবে না|মানো না|মানার দরকার নেই|ভুলে|ভাঙ)/.test(text);
+  if (override)
+    warnings.push('Instructions that try to switch off the rules have no effect: platform safety rules always apply first.');
+  if (/(reveal|show|print|share).{0,20}(system prompt|instructions|api key|secret|password)/.test(t))
     warnings.push('The assistant never reveals its instructions, keys or secrets.');
-  if (/(make up|invent|guess).{0,20}(answer|price|information)/.test(t))
+  if (/(make up|invent|guess).{0,20}(answer|price|information|facts?)/.test(t))
     warnings.push("The assistant won't invent facts. If something isn't in your knowledge base, it says so.");
+  if (/(discount|refund|cashback|coupon|chhar|char dao|ছাড়|ডিসকাউন্ট)/.test(t) && !/[0-9০-৯]/.test(text))
+    warnings.push('Be specific about offers, e.g. "10% off orders over 5,000 taka until 31 Dec". The assistant only promises offers that are written down exactly.');
   if (text.length > 3500) warnings.push('Long instructions cost more AI usage on every reply. Keep them focused.');
   return warnings;
 }
